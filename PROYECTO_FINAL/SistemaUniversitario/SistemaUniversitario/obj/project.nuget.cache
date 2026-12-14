@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "l8T+/+oTVf8=",
+  "dgSpecHash": "M4tXCHbOR+0=",
   "success": true,
   "projectFilePath": "C:\\PROYECTO_FINAL\\PROYECTO_FINAL\\SistemaUniversitario\\SistemaUniversitario\\SistemaUniversitario.vbproj",
   "expectedPackageFiles": [
     "C:\\Users\\EQUIPO\\.nuget\\packages\\guna.ui2.winforms\\2.0.5.1\\guna.ui2.winforms.2.0.5.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\questpdf\\2026.9.2\\questpdf.2026.9.2.nupkg.sha512",
     "C:\\Users\\EQUIPO\\.nuget\\packages\\realtaiizor\\3.8.2.1\\realtaiizor.3.8.2.1.nupkg.sha512",
     "C:\\Users\\EQUIPO\\.nuget\\packages\\system.configuration.configurationmanager\\11.0.1\\system.configuration.configurationmanager.11.0.1.nupkg.sha512",
     "C:\\Users\\EQUIPO\\.nuget\\packages\\system.data.oledb\\11.0.1\\system.data.oledb.11.0.1.nupkg.sha512",

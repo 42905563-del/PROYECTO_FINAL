@@ -1,15 +1,55 @@
-﻿Module ModuleSesion
+''' <summary>
+''' Fachada de compatibilidad unificada con SesionService (fuente única de verdad).
+''' </summary>
+Module ModuleSesion
 
-    Public IdUsuarioActual As Integer = 0
-    Public NombreUsuarioActual As String = String.Empty
-    Public RolUsuarioActual As String = String.Empty
+    Public Property IdUsuarioActual As Integer
+        Get
+            Return SesionService.IdUsuarioActual
+        End Get
+        Set(value As Integer)
+            SesionService.IdUsuarioActual = value
+        End Set
+    End Property
+
+    Public Property NombreUsuarioActual As String
+        Get
+            Return SesionService.UsuarioActual
+        End Get
+        Set(value As String)
+            SesionService.UsuarioActual = value
+        End Set
+    End Property
+
+    Public Property UsuarioActual As String
+        Get
+            Return SesionService.UsuarioActual
+        End Get
+        Set(value As String)
+            SesionService.UsuarioActual = value
+        End Set
+    End Property
+
+    Public Property RolUsuarioActual As String
+        Get
+            Return SesionService.RolActual
+        End Get
+        Set(value As String)
+            SesionService.RolActual = value
+        End Set
+    End Property
+
+    Public Property RolActual As String
+        Get
+            Return SesionService.RolActual
+        End Get
+        Set(value As String)
+            SesionService.RolActual = value
+        End Set
+    End Property
 
     Public Sub LimpiarSesion()
-
-        IdUsuarioActual = 0
-        NombreUsuarioActual = String.Empty
-        RolUsuarioActual = String.Empty
-
+        SesionService.LimpiarSesion()
     End Sub
 
 End Module

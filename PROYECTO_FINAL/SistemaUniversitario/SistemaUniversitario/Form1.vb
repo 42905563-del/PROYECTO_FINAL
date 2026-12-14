@@ -1,34 +1,22 @@
-﻿Public Class Form1
-    Dim contadorPuntos As Integer = 0
-    Private Sub FlowLayoutPanel1_Paint(sender As Object, e As PaintEventArgs)
-
-    End Sub
-
-    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
-
-    End Sub
+Public Class Form1
+    Private contadorPuntos As Integer = 0
+    Private transicionIniciada As Boolean = False
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
-        ' Avanza la barra progresivamente
         If Guna2ProgressBar1.Value < 100 Then
-            Guna2ProgressBar1.Value += 1
-        Else
-            ' Detiene el temporizador para no consumir recursos
-            Timer1.Stop()
+            Guna2ProgressBar1.Value += 2
+        ElseIf Not transicionIniciada Then
+            transicionIniciada = True
+            DetenerTimers()
 
-            ' Abre el siguiente formulario y oculta/cierra el Splash
-            Dim siguienteForm As New FormLogin() ' Reemplaza Form2 por el nombre de tu formulario principal
+            Dim siguienteForm As New FormLogin()
             siguienteForm.Show()
-
-            Me.Hide() ' Oculta el Splash Screen actual
+            Me.Hide()
         End If
-
-
-
     End Sub
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
+        Me.Opacity = 1.0
     End Sub
 
     Private Sub Timer2_Tick(sender As Object, e As EventArgs) Handles Timer2.Tick
@@ -43,6 +31,14 @@
             Case 3
                 Guna2HtmlLabel1.Text = "Cargando módulos..."
         End Select
+    End Sub
 
+    Private Sub DetenerTimers()
+        If Timer1 IsNot Nothing Then Timer1.Stop()
+        If Timer2 IsNot Nothing Then Timer2.Stop()
+    End Sub
+
+    Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
+        DetenerTimers()
     End Sub
 End Class

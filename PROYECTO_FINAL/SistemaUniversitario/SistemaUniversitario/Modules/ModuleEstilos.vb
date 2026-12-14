@@ -258,55 +258,55 @@ Module ModuleEstilos
     ''' Ejecuta una consulta SELECT y devuelve un DataTable usando parámetros opcionales por posición.
     ''' </summary>
     Public Function ConsultarTabla(consulta As String, ParamArray parametros() As OleDbParameter) As DataTable
-        Dim tabla As New DataTable()
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-            Using comando As New OleDbCommand(consulta, conexion)
-                If parametros IsNot Nothing Then
-                    For Each p As OleDbParameter In parametros
-                        comando.Parameters.Add(p)
-                    Next
-                End If
-                Using adaptador As New OleDbDataAdapter(comando)
-                    adaptador.Fill(tabla)
-                End Using
-            End Using
-        End Using
-        Return tabla
+        Return RepositorioGenerico.ConsultarTabla(consulta, parametros)
     End Function
 
     ''' <summary>
     ''' Ejecuta una consulta escalar y devuelve el resultado.
     ''' </summary>
     Public Function EjecutarEscalar(consulta As String, ParamArray parametros() As OleDbParameter) As Object
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-            Using comando As New OleDbCommand(consulta, conexion)
-                If parametros IsNot Nothing Then
-                    For Each p As OleDbParameter In parametros
-                        comando.Parameters.Add(p)
-                    Next
-                End If
-                conexion.Open()
-                Return comando.ExecuteScalar()
-            End Using
-        End Using
+        Return RepositorioGenerico.EjecutarEscalar(consulta, parametros)
     End Function
 
     ''' <summary>
     ''' Ejecuta una sentencia INSERT, UPDATE o DELETE y devuelve filas afectadas.
     ''' </summary>
     Public Function EjecutarComando(consulta As String, ParamArray parametros() As OleDbParameter) As Integer
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-            Using comando As New OleDbCommand(consulta, conexion)
-                If parametros IsNot Nothing Then
-                    For Each p As OleDbParameter In parametros
-                        comando.Parameters.Add(p)
-                    Next
-                End If
-                conexion.Open()
-                Return comando.ExecuteNonQuery()
-            End Using
-        End Using
+        Return RepositorioGenerico.EjecutarComando(consulta, parametros)
     End Function
+
+    ''' <summary>
+    ''' Registra el detalle técnico en el log del sistema y muestra un mensaje amigable al usuario.
+    ''' </summary>
+    Public Sub MostrarErrorAmigable(modulo As String, mensajeAmigable As String, ex As Exception, Optional titulo As String = "Aviso del sistema")
+        LogService.RegistrarError(modulo, ex)
+        Dim textoMostrar As String = mensajeAmigable
+        If ex IsNot Nothing Then
+            Dim clasificado As String = ConexionBD.ObtenerMensajeAmigableError(ex, "")
+            If Not String.IsNullOrWhiteSpace(clasificado) AndAlso
+               (TypeOf ex Is OleDbException OrElse TypeOf ex Is InvalidOperationException OrElse TypeOf ex Is UnauthorizedAccessException) Then
+                If clasificado.Contains("bloqueada") OrElse clasificado.Contains("proveedor") OrElse clasificado.Contains("permisos") OrElse clasificado.Contains("archivo") Then
+                    textoMostrar = clasificado
+                End If
+            End If
+        End If
+        MessageBox.Show(textoMostrar, titulo, MessageBoxButtons.OK, MessageBoxIcon.Error)
+    End Sub
+
+    ''' <summary>
+    ''' Resalta suavemente botones o tarjetas al pasar el mouse.
+    ''' </summary>
+    Public Sub ConfigurarHoverSuave(boton As Guna2TileButton)
+        If boton Is Nothing Then Return
+        AddHandler boton.MouseEnter, Sub(s, e)
+                                         boton.FillColor = ColorFondoMuyClaro
+                                         boton.BorderColor = ColorAzulPrincipal
+                                     End Sub
+        AddHandler boton.MouseLeave, Sub(s, e)
+                                         boton.FillColor = ColorBlanco
+                                         boton.BorderColor = Color.FromArgb(226, 232, 240)
+                                     End Sub
+    End Sub
 
 End Module
 

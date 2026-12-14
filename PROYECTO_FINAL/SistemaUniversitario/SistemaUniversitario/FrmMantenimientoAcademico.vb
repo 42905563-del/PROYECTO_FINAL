@@ -12,8 +12,17 @@ Public Class FrmMantenimientoAcademico
     Private idAulaSeleccionada As Integer = 0
 
     Private Sub FrmMantenimientoAcademico_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If Not PermisosService.ValidarAccesoFormulario(ModuloSistema.Academico, "Mantenimiento Académico") Then
+            Me.Close()
+            Return
+        End If
+
         Try
             AsegurarControlesVisibles()
+            btnEliminarCarrera.Text = "Desactivar"
+            btnEliminarCurso.Text = "Desactivar"
+            btnEliminarPeriodo.Text = "Cerrar periodo"
+            btnEliminarAula.Text = "Desactivar"
 
             ConfigurarCarreras()
             CargarCarreras()
@@ -36,12 +45,7 @@ Public Class FrmMantenimientoAcademico
                 TabControl1.SelectedIndex = PestanaInicial
             End If
         Catch ex As Exception
-            MessageBox.Show(
-                "Error al inicializar el mantenimiento académico:" & Environment.NewLine & ex.Message,
-                "Error",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            )
+            ModuleEstilos.MostrarErrorAmigable("FrmMantenimientoAcademico.Load", "No se pudo inicializar el mantenimiento académico.", ex)
         End Try
     End Sub
 
@@ -81,7 +85,7 @@ Public Class FrmMantenimientoAcademico
 
     Private Function EjecutarConsultaTabla(consulta As String, ParamArray parametros As Object()) As DataTable
         Dim tabla As New DataTable()
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
+        Using conexion As OleDbConnection = ConexionBD.CrearConexion()
             Using comando As New OleDbCommand(consulta, conexion)
                 For i As Integer = 0 To parametros.Length - 1
                     comando.Parameters.AddWithValue("@p" & (i + 1).ToString(), parametros(i))
@@ -95,16 +99,7 @@ Public Class FrmMantenimientoAcademico
     End Function
 
     Private Function ExisteDuplicado(tabla As String, columna As String, valor As String, columnaId As String, idExcluir As Integer) As Boolean
-        Dim consulta As String =
-            $"SELECT COUNT(*) FROM [{tabla}] WHERE UCase(Trim([{columna}])) = UCase(?) AND [{columnaId}] <> ?"
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-            Using comando As New OleDbCommand(consulta, conexion)
-                comando.Parameters.AddWithValue("@p1", valor.Trim())
-                comando.Parameters.AddWithValue("@p2", idExcluir)
-                conexion.Open()
-                Return Convert.ToInt32(comando.ExecuteScalar()) > 0
-            End Using
-        End Using
+        Return RepositorioGenerico.ExisteDuplicadoTexto(tabla, columna, valor, columnaId, idExcluir)
     End Function
 
 #Region "1. Carreras"
@@ -287,28 +282,18 @@ Public Class FrmMantenimientoAcademico
             Return
         End If
 
-        If MessageBox.Show("¿Está seguro de que desea eliminar la carrera seleccionada?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+        If MessageBox.Show("¿Está seguro de que desea desactivar lógicamente la carrera seleccionada (Estado = Inactivo)?", "Confirmar desactivación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
             Return
         End If
 
         Try
-            Dim consulta As String = "DELETE FROM Carreras WHERE IdCarrera = ?"
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.AddWithValue("@p1", idCarreraSeleccionada)
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
-
-            MessageBox.Show("Carrera eliminada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            RepositorioGenerico.CambiarEstadoLogicoTexto("Carreras", "IdCarrera", idCarreraSeleccionada, "Inactivo")
+            MessageBox.Show("Carrera desactivada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarCarreras()
             CargarCarrerasEnComboCurso()
             PrepararNuevaCarrera()
-        Catch ex As OleDbException
-            MessageBox.Show("No se puede eliminar la carrera porque tiene cursos o estudiantes asociados.", "Restricción de integridad", MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As Exception
-            MessageBox.Show("No se pudo eliminar la carrera:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmMantenimientoAcademico.DesactivarCarrera", "No se pudo desactivar la carrera.", ex)
         End Try
     End Sub
 
@@ -556,27 +541,17 @@ Public Class FrmMantenimientoAcademico
             Return
         End If
 
-        If MessageBox.Show("¿Está seguro de que desea eliminar el curso seleccionado?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+        If MessageBox.Show("¿Está seguro de que desea desactivar lógicamente el curso seleccionado (Estado = Inactivo)?", "Confirmar desactivación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
             Return
         End If
 
         Try
-            Dim consulta As String = "DELETE FROM Cursos WHERE IdCurso = ?"
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.AddWithValue("@p1", idCursoSeleccionado)
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
-
-            MessageBox.Show("Curso eliminado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            RepositorioGenerico.CambiarEstadoLogicoTexto("Cursos", "IdCurso", idCursoSeleccionado, "Inactivo")
+            MessageBox.Show("Curso desactivado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarCursos()
             PrepararNuevoCurso()
-        Catch ex As OleDbException
-            MessageBox.Show("No se puede eliminar el curso porque tiene horarios, matrículas o asistencias asociadas.", "Restricción de integridad", MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As Exception
-            MessageBox.Show("No se pudo eliminar el curso:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmMantenimientoAcademico.DesactivarCurso", "No se pudo desactivar el curso.", ex)
         End Try
     End Sub
 
@@ -686,9 +661,8 @@ Public Class FrmMantenimientoAcademico
             Return False
         End If
 
-        If dtpFechaLimiteMatricula.Value.Date < dtpFechaInicioPeriodo.Value.Date OrElse
-           dtpFechaLimiteMatricula.Value.Date > dtpFechaFinPeriodo.Value.Date Then
-            MessageBox.Show("La fecha límite de matrícula debe encontrarse dentro del rango del periodo.", "Validación de fechas", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        If dtpFechaLimiteMatricula.Value.Date > dtpFechaFinPeriodo.Value.Date Then
+            MessageBox.Show("La fecha límite de matrícula no puede ser posterior a la fecha de fin del periodo.", "Validación de fechas", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             dtpFechaLimiteMatricula.Focus()
             Return False
         End If
@@ -787,27 +761,17 @@ Public Class FrmMantenimientoAcademico
             Return
         End If
 
-        If MessageBox.Show("¿Está seguro de que desea eliminar el periodo seleccionado?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+        If MessageBox.Show("¿Está seguro de que desea cerrar lógicamente el periodo seleccionado (Estado = Cerrado)?", "Confirmar cierre de periodo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
             Return
         End If
 
         Try
-            Dim consulta As String = "DELETE FROM Periodos WHERE IdPeriodo = ?"
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.AddWithValue("@p1", idPeriodoSeleccionado)
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
-
-            MessageBox.Show("Periodo eliminado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            RepositorioGenerico.CambiarEstadoLogicoTexto("Periodos", "IdPeriodo", idPeriodoSeleccionado, "Cerrado")
+            MessageBox.Show("Periodo cerrado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarPeriodos()
             PrepararNuevoPeriodo()
-        Catch ex As OleDbException
-            MessageBox.Show("No se puede eliminar el periodo porque tiene matrículas, horarios o asistencias asociadas.", "Restricción de integridad", MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As Exception
-            MessageBox.Show("No se pudo eliminar el periodo:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmMantenimientoAcademico.CerrarPeriodo", "No se pudo cerrar el periodo.", ex)
         End Try
     End Sub
 
@@ -1005,27 +969,17 @@ Public Class FrmMantenimientoAcademico
             Return
         End If
 
-        If MessageBox.Show("¿Está seguro de que desea eliminar el aula seleccionada?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
+        If MessageBox.Show("¿Está seguro de que desea desactivar lógicamente el aula seleccionada (Estado = Inactivo)?", "Confirmar desactivación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
             Return
         End If
 
         Try
-            Dim consulta As String = "DELETE FROM Aulas WHERE IdAula = ?"
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.AddWithValue("@p1", idAulaSeleccionada)
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
-
-            MessageBox.Show("Aula eliminada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            RepositorioGenerico.CambiarEstadoLogicoTexto("Aulas", "IdAula", idAulaSeleccionada, "Inactivo")
+            MessageBox.Show("Aula desactivada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarAulas()
             PrepararNuevaAula()
-        Catch ex As OleDbException
-            MessageBox.Show("No se puede eliminar el aula porque tiene horarios asignados.", "Restricción de integridad", MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As Exception
-            MessageBox.Show("No se pudo eliminar el aula:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmMantenimientoAcademico.DesactivarAula", "No se pudo desactivar el aula.", ex)
         End Try
     End Sub
 

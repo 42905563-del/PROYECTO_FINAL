@@ -13,6 +13,15 @@
     <Compile Update="FormPrincipal.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FrmAcercaDelSistema.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmManualUsuario.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmVerificarConexion.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="FrmAsistencia.vb">
       <SubType>Form</SubType>
     </Compile>

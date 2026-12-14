@@ -1,21 +1,54 @@
 Imports System.Data.OleDb
+Imports Guna.UI2.WinForms
 
+''' <summary>
+''' Módulo independiente de consulta y registro de asistencia del personal de apoyo.
+''' Respeta íntegramente las fechas y horas ya registradas en AsistenciaPersonalApoyo.
+''' </summary>
 Public Class FrmAsistenciaPersonal
 
     Private listaPersonal As List(Of PersonalApoyo) = New List(Of PersonalApoyo)()
     Private cargando As Boolean = False
     Private idAsistenciaSeleccionada As Integer = 0
+    Private btnGestionarPersonal As Guna2Button
 
     Private Sub FrmAsistenciaPersonal_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If Not PermisosService.ValidarAccesoFormulario(ModuloSistema.PersonalApoyo, "Asistencia de Personal de Apoyo") Then
+            Me.Close()
+            Return
+        End If
+
         Try
             ConfigurarControles()
+            AgregarBotonGestionPersonal()
             CargarEstados()
             CargarPersonal()
             CargarFiltroAreas()
             CargarHistorial()
         Catch ex As Exception
-            MessageBox.Show("Error al cargar el módulo de personal de apoyo:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Load", "No se pudo cargar el módulo de personal de apoyo.", ex)
         End Try
+    End Sub
+
+    Private Sub AgregarBotonGestionPersonal()
+        If btnGestionarPersonal IsNot Nothing OrElse Not PermisosService.TieneAccesoModulo(ModuloSistema.Personas) Then Return
+
+        btnGestionarPersonal = New Guna2Button With {
+            .Location = New Point(560, 8),
+            .Size = New Size(220, 38),
+            .Text = "Gestionar personal de apoyo"
+        }
+        ModuleEstilos.EstilizarBoton(btnGestionarPersonal, TipoBotonSistema.PrimarioAzul)
+        AddHandler btnGestionarPersonal.Click, Sub(s, ev)
+                                                   Using frm As New FormMantenimientoPersonas()
+                                                       frm.TabInicial = 3
+                                                       frm.ShowDialog(Me)
+                                                   End Using
+                                                   CargarPersonal()
+                                                   CargarFiltroAreas()
+                                                   CargarHistorial()
+                                               End Sub
+        pnlInferior.Controls.Add(btnGestionarPersonal)
     End Sub
 
     Private Sub ConfigurarControles()
@@ -136,23 +169,12 @@ Public Class FrmAsistenciaPersonal
 
             sql &= "ORDER BY a.Fecha DESC, a.IdAsistenciaPersonal DESC"
 
-            Dim tabla As New DataTable()
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(sql, conexion)
-                    For Each p As OleDbParameter In parametros
-                        comando.Parameters.Add(p)
-                    Next
-                    Using adaptador As New OleDbDataAdapter(comando)
-                        adaptador.Fill(tabla)
-                    End Using
-                End Using
-            End Using
-
+            Dim tabla As DataTable = RepositorioGenerico.ConsultarTablaLista(sql, parametros)
             dgvAsistenciaPersonal.DataSource = tabla
             FormatearGrid()
             lblTotalAsistenciaPersonal.Text = "Total de registros: " & tabla.Rows.Count.ToString()
         Catch ex As Exception
-            MessageBox.Show("Error al cargar el historial del personal:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.CargarHistorial", "No se pudo cargar el historial del personal.", ex)
         End Try
     End Sub
 
@@ -198,18 +220,15 @@ Public Class FrmAsistenciaPersonal
             "SELECT TOP 1 IdAsistenciaPersonal FROM AsistenciaPersonalApoyo " &
             "WHERE IdPersonal = ? AND Fecha >= ? AND Fecha < ?"
 
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-            Using comando As New OleDbCommand(consulta, conexion)
-                comando.Parameters.Add("@p1", OleDbType.Integer).Value = idPersonal
-                comando.Parameters.Add("@p2", OleDbType.Date).Value = fecha.Date
-                comando.Parameters.Add("@p3", OleDbType.Date).Value = fecha.Date.AddDays(1)
-                conexion.Open()
-                Dim res As Object = comando.ExecuteScalar()
-                If res IsNot Nothing AndAlso res IsNot DBNull.Value Then
-                    Return Convert.ToInt32(res)
-                End If
-            End Using
-        End Using
+        Dim res As Object = RepositorioGenerico.EjecutarEscalar(
+            consulta,
+            New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idPersonal},
+            New OleDbParameter("@p2", OleDbType.Date) With {.Value = fecha.Date},
+            New OleDbParameter("@p3", OleDbType.Date) With {.Value = fecha.Date.AddDays(1)}
+        )
+        If res IsNot Nothing AndAlso res IsNot DBNull.Value Then
+            Return Convert.ToInt32(res)
+        End If
         Return 0
     End Function
 
@@ -219,8 +238,7 @@ Public Class FrmAsistenciaPersonal
         Try
             Dim idPersonal As Integer = Convert.ToInt32(cmbPersonalApoyo.SelectedValue)
             Dim fecha As Date = dtpFechaPersonal.Value.Date
-            Dim existente As Integer = ObtenerIdAsistenciaPorFecha(idPersonal, fecha)
-            If existente > 0 Then
+            If ObtenerIdAsistenciaPorFecha(idPersonal, fecha) > 0 Then
                 MessageBox.Show("El personal seleccionado ya tiene una entrada registrada para esta fecha.", "Entrada ya registrada", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return
             End If
@@ -234,30 +252,22 @@ Public Class FrmAsistenciaPersonal
                 "(IdPersonal, Fecha, HoraEntrada, HoraSalida, EstadoAsistencia, Observacion, IdUsuarioRegistro) " &
                 "VALUES (?, ?, ?, ?, ?, ?, ?)"
 
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idPersonal
-                    comando.Parameters.Add("@p2", OleDbType.Date).Value = fecha
-                    comando.Parameters.Add("@p3", OleDbType.Date).Value = ahora
-                    comando.Parameters.Add("@p4", OleDbType.Date).Value = DBNull.Value
-                    comando.Parameters.Add("@p5", OleDbType.VarWChar).Value = cmbEstadoAsistenciaPersonal.Text
-                    comando.Parameters.Add("@p6", OleDbType.VarWChar).Value = txtObservacionPersonal.Text.Trim()
-                    If ModuleSesion.IdUsuarioActual > 0 Then
-                        comando.Parameters.Add("@p7", OleDbType.Integer).Value = ModuleSesion.IdUsuarioActual
-                    Else
-                        comando.Parameters.Add("@p7", OleDbType.Integer).Value = DBNull.Value
-                    End If
+            RepositorioGenerico.EjecutarComando(
+                consulta,
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idPersonal},
+                New OleDbParameter("@p2", OleDbType.Date) With {.Value = fecha},
+                New OleDbParameter("@p3", OleDbType.Date) With {.Value = ahora},
+                New OleDbParameter("@p4", OleDbType.Date) With {.Value = DBNull.Value},
+                New OleDbParameter("@p5", OleDbType.VarWChar) With {.Value = cmbEstadoAsistenciaPersonal.Text},
+                New OleDbParameter("@p6", OleDbType.VarWChar) With {.Value = txtObservacionPersonal.Text.Trim()},
+                New OleDbParameter("@p7", OleDbType.Integer) With {.Value = If(SesionService.IdUsuarioActual > 0, CObj(SesionService.IdUsuarioActual), DBNull.Value)}
+            )
 
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
-
-            MessageBox.Show("Entrada registrada correctamente a las " & ahora.ToString("HH:mm") & ".", "Entrada registrada", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            MessageBox.Show($"Entrada registrada correctamente a las {ahora:HH:mm}.", "Entrada registrada", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarHistorial()
             LimpiarCampos()
         Catch ex As Exception
-            MessageBox.Show("No se pudo registrar la entrada:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Entrada", "No se pudo registrar la entrada.", ex)
         End Try
     End Sub
 
@@ -279,24 +289,18 @@ Public Class FrmAsistenciaPersonal
             dtpHoraSalida.Value = ahora
             dtpHoraSalida.Checked = True
 
-            Dim consulta As String =
-                "UPDATE AsistenciaPersonalApoyo SET HoraSalida = ?, Observacion = ? WHERE IdAsistenciaPersonal = ?"
+            RepositorioGenerico.EjecutarComando(
+                "UPDATE AsistenciaPersonalApoyo SET HoraSalida = ?, Observacion = ? WHERE IdAsistenciaPersonal = ?",
+                New OleDbParameter("@p1", OleDbType.Date) With {.Value = ahora},
+                New OleDbParameter("@p2", OleDbType.VarWChar) With {.Value = txtObservacionPersonal.Text.Trim()},
+                New OleDbParameter("@p3", OleDbType.Integer) With {.Value = idObjetivo}
+            )
 
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Date).Value = ahora
-                    comando.Parameters.Add("@p2", OleDbType.VarWChar).Value = txtObservacionPersonal.Text.Trim()
-                    comando.Parameters.Add("@p3", OleDbType.Integer).Value = idObjetivo
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
-
-            MessageBox.Show("Salida registrada correctamente a las " & ahora.ToString("HH:mm") & ".", "Salida registrada", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            MessageBox.Show($"Salida registrada correctamente a las {ahora:HH:mm}.", "Salida registrada", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarHistorial()
             LimpiarCampos()
         Catch ex As Exception
-            MessageBox.Show("No se pudo registrar la salida:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Salida", "No se pudo registrar la salida.", ex)
         End Try
     End Sub
 
@@ -318,34 +322,22 @@ Public Class FrmAsistenciaPersonal
                 "(IdPersonal, Fecha, HoraEntrada, HoraSalida, EstadoAsistencia, Observacion, IdUsuarioRegistro) " &
                 "VALUES (?, ?, ?, ?, ?, ?, ?)"
 
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idPersonal
-                    comando.Parameters.Add("@p2", OleDbType.Date).Value = fecha
-                    comando.Parameters.Add("@p3", OleDbType.Date).Value = horaEntrada
-                    If dtpHoraSalida.Checked Then
-                        comando.Parameters.Add("@p4", OleDbType.Date).Value = fecha.Add(dtpHoraSalida.Value.TimeOfDay)
-                    Else
-                        comando.Parameters.Add("@p4", OleDbType.Date).Value = DBNull.Value
-                    End If
-                    comando.Parameters.Add("@p5", OleDbType.VarWChar).Value = cmbEstadoAsistenciaPersonal.Text
-                    comando.Parameters.Add("@p6", OleDbType.VarWChar).Value = txtObservacionPersonal.Text.Trim()
-                    If ModuleSesion.IdUsuarioActual > 0 Then
-                        comando.Parameters.Add("@p7", OleDbType.Integer).Value = ModuleSesion.IdUsuarioActual
-                    Else
-                        comando.Parameters.Add("@p7", OleDbType.Integer).Value = DBNull.Value
-                    End If
-
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
+            RepositorioGenerico.EjecutarComando(
+                consulta,
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idPersonal},
+                New OleDbParameter("@p2", OleDbType.Date) With {.Value = fecha},
+                New OleDbParameter("@p3", OleDbType.Date) With {.Value = horaEntrada},
+                New OleDbParameter("@p4", OleDbType.Date) With {.Value = If(dtpHoraSalida.Checked, CObj(fecha.Add(dtpHoraSalida.Value.TimeOfDay)), DBNull.Value)},
+                New OleDbParameter("@p5", OleDbType.VarWChar) With {.Value = cmbEstadoAsistenciaPersonal.Text},
+                New OleDbParameter("@p6", OleDbType.VarWChar) With {.Value = txtObservacionPersonal.Text.Trim()},
+                New OleDbParameter("@p7", OleDbType.Integer) With {.Value = If(SesionService.IdUsuarioActual > 0, CObj(SesionService.IdUsuarioActual), DBNull.Value)}
+            )
 
             MessageBox.Show("Asistencia de personal guardada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarHistorial()
             LimpiarCampos()
         Catch ex As Exception
-            MessageBox.Show("No se pudo guardar el registro:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Guardar", "No se pudo guardar el registro.", ex)
         End Try
     End Sub
 
@@ -368,35 +360,23 @@ Public Class FrmAsistenciaPersonal
                 "EstadoAsistencia = ?, Observacion = ?, IdUsuarioRegistro = ? " &
                 "WHERE IdAsistenciaPersonal = ?"
 
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idPersonal
-                    comando.Parameters.Add("@p2", OleDbType.Date).Value = fecha
-                    comando.Parameters.Add("@p3", OleDbType.Date).Value = horaEntrada
-                    If dtpHoraSalida.Checked Then
-                        comando.Parameters.Add("@p4", OleDbType.Date).Value = fecha.Add(dtpHoraSalida.Value.TimeOfDay)
-                    Else
-                        comando.Parameters.Add("@p4", OleDbType.Date).Value = DBNull.Value
-                    End If
-                    comando.Parameters.Add("@p5", OleDbType.VarWChar).Value = cmbEstadoAsistenciaPersonal.Text
-                    comando.Parameters.Add("@p6", OleDbType.VarWChar).Value = txtObservacionPersonal.Text.Trim()
-                    If ModuleSesion.IdUsuarioActual > 0 Then
-                        comando.Parameters.Add("@p7", OleDbType.Integer).Value = ModuleSesion.IdUsuarioActual
-                    Else
-                        comando.Parameters.Add("@p7", OleDbType.Integer).Value = DBNull.Value
-                    End If
-                    comando.Parameters.Add("@p8", OleDbType.Integer).Value = idAsistenciaSeleccionada
-
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
+            RepositorioGenerico.EjecutarComando(
+                consulta,
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idPersonal},
+                New OleDbParameter("@p2", OleDbType.Date) With {.Value = fecha},
+                New OleDbParameter("@p3", OleDbType.Date) With {.Value = horaEntrada},
+                New OleDbParameter("@p4", OleDbType.Date) With {.Value = If(dtpHoraSalida.Checked, CObj(fecha.Add(dtpHoraSalida.Value.TimeOfDay)), DBNull.Value)},
+                New OleDbParameter("@p5", OleDbType.VarWChar) With {.Value = cmbEstadoAsistenciaPersonal.Text},
+                New OleDbParameter("@p6", OleDbType.VarWChar) With {.Value = txtObservacionPersonal.Text.Trim()},
+                New OleDbParameter("@p7", OleDbType.Integer) With {.Value = If(SesionService.IdUsuarioActual > 0, CObj(SesionService.IdUsuarioActual), DBNull.Value)},
+                New OleDbParameter("@p8", OleDbType.Integer) With {.Value = idAsistenciaSeleccionada}
+            )
 
             MessageBox.Show("Registro modificado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarHistorial()
             LimpiarCampos()
         Catch ex As Exception
-            MessageBox.Show("No se pudo modificar el registro:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Modificar", "No se pudo modificar el registro.", ex)
         End Try
     End Sub
 
@@ -411,20 +391,16 @@ Public Class FrmAsistenciaPersonal
         End If
 
         Try
-            Dim consulta As String = "DELETE FROM AsistenciaPersonalApoyo WHERE IdAsistenciaPersonal = ?"
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idAsistenciaSeleccionada
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
+            RepositorioGenerico.EjecutarComando(
+                "DELETE FROM AsistenciaPersonalApoyo WHERE IdAsistenciaPersonal = ?",
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idAsistenciaSeleccionada}
+            )
 
             MessageBox.Show("Registro eliminado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarHistorial()
             LimpiarCampos()
         Catch ex As Exception
-            MessageBox.Show("No se pudo eliminar el registro:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Eliminar", "No se pudo eliminar el registro.", ex)
         End Try
     End Sub
 
@@ -456,7 +432,7 @@ Public Class FrmAsistenciaPersonal
             cmbEstadoAsistenciaPersonal.Text = fila.Cells("EstadoAsistencia").Value.ToString()
             txtObservacionPersonal.Text = If(IsDBNull(fila.Cells("Observacion").Value), "", fila.Cells("Observacion").Value.ToString())
         Catch ex As Exception
-            MessageBox.Show("No se pudo seleccionar el registro:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistenciaPersonal.Seleccionar", "No se pudo seleccionar el registro.", ex)
         End Try
     End Sub
 

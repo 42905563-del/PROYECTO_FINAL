@@ -1,17 +1,27 @@
 Imports System.Data.OleDb
 
+''' <summary>
+''' Módulo de asistencia estudiantil.
+''' Estrategia oficial: utiliza la tabla AsistenciaEstudiantil como fuente principal
+''' (por estudiante, curso, periodo y fecha), evitando duplicar registros en Asistencias.
+''' </summary>
 Public Class FrmAsistencia
 
     Private cargandoCombos As Boolean = False
     Private idAsistenciaSeleccionada As Integer = 0
 
     Private Sub FrmAsistencia_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If Not PermisosService.ValidarAccesoFormulario(ModuloSistema.AsistenciaEstudiantil, "Control de Asistencia") Then
+            Me.Close()
+            Return
+        End If
+
         Try
             ConfigurarControles()
             CargarEstadosAsistencia()
             CargarPeriodos()
         Catch ex As Exception
-            MessageBox.Show("Error al cargar el módulo de asistencia:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistencia.Load", "No se pudo cargar el módulo de asistencia.", ex)
         End Try
     End Sub
 
@@ -35,7 +45,7 @@ Public Class FrmAsistencia
 
     Private Function EjecutarConsultaTabla(consulta As String, ParamArray parametros As Object()) As DataTable
         Dim tabla As New DataTable()
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
+        Using conexion As OleDbConnection = ConexionBD.CrearConexion()
             Using comando As New OleDbCommand(consulta, conexion)
                 For i As Integer = 0 To parametros.Length - 1
                     comando.Parameters.AddWithValue("@p" & (i + 1).ToString(), parametros(i))
@@ -93,19 +103,30 @@ Public Class FrmAsistencia
             End If
 
             Dim idPeriodo As Integer = Convert.ToInt32(cmbPeriodoAsistencia.SelectedValue)
-            Dim consulta As String =
-                "SELECT DISTINCT c.IdCurso, c.CodigoCurso & ' - ' & c.NombreCurso AS NombreMostrar " &
-                "FROM Cursos c " &
-                "WHERE c.Estado = 'Activo' AND (" &
-                "    c.IdCurso IN (SELECT IdCurso FROM Horarios WHERE IdPeriodo = ?) " &
-                "    OR c.IdCurso IN (" &
-                "        SELECT dm.IdCurso FROM DetalleMatricula dm " &
-                "        INNER JOIN Matriculas m ON dm.IdMatricula = m.IdMatricula " &
-                "        WHERE m.IdPeriodo = ?" &
-                "    )" &
-                ") ORDER BY c.CodigoCurso & ' - ' & c.NombreCurso"
+            Dim tabla As DataTable
 
-            Dim tabla As DataTable = EjecutarConsultaTabla(consulta, idPeriodo, idPeriodo)
+            If PermisosService.EsDocente() AndAlso SesionService.IdDocenteVinculado > 0 Then
+                Dim consultaDoc As String =
+                    "SELECT DISTINCT c.IdCurso, c.CodigoCurso & ' - ' & c.NombreCurso AS NombreMostrar " &
+                    "FROM Cursos c INNER JOIN Horarios h ON c.IdCurso = h.IdCurso " &
+                    "WHERE c.Estado = 'Activo' AND h.IdPeriodo = ? AND h.IdDocente = ? " &
+                    "ORDER BY c.CodigoCurso & ' - ' & c.NombreCurso"
+                tabla = EjecutarConsultaTabla(consultaDoc, idPeriodo, SesionService.IdDocenteVinculado)
+            Else
+                Dim consulta As String =
+                    "SELECT DISTINCT c.IdCurso, c.CodigoCurso & ' - ' & c.NombreCurso AS NombreMostrar " &
+                    "FROM Cursos c " &
+                    "WHERE c.Estado = 'Activo' AND (" &
+                    "    c.IdCurso IN (SELECT IdCurso FROM Horarios WHERE IdPeriodo = ?) " &
+                    "    OR c.IdCurso IN (" &
+                    "        SELECT dm.IdCurso FROM DetalleMatricula dm " &
+                    "        INNER JOIN Matriculas m ON dm.IdMatricula = m.IdMatricula " &
+                    "        WHERE m.IdPeriodo = ?" &
+                    "    )" &
+                    ") ORDER BY c.CodigoCurso & ' - ' & c.NombreCurso"
+                tabla = EjecutarConsultaTabla(consulta, idPeriodo, idPeriodo)
+            End If
+
             cmbCursoAsistencia.DisplayMember = "NombreMostrar"
             cmbCursoAsistencia.ValueMember = "IdCurso"
             cmbCursoAsistencia.DataSource = tabla
@@ -143,18 +164,27 @@ Public Class FrmAsistencia
     End Sub
 
     Private Sub CargarDocentesRelacionados(idPeriodo As Integer, idCurso As Integer)
-        Dim consultaRelacionados As String =
-            "SELECT DISTINCT d.IdDocente, d.Apellidos & ', ' & d.Nombres AS NombreDocente " &
-            "FROM Docentes d INNER JOIN Horarios h ON d.IdDocente = h.IdDocente " &
-            "WHERE h.IdPeriodo = ? AND h.IdCurso = ? AND d.Estado = 'Activo' " &
-            "ORDER BY d.Apellidos & ', ' & d.Nombres"
-
-        Dim tabla As DataTable = EjecutarConsultaTabla(consultaRelacionados, idPeriodo, idCurso)
-        If tabla.Rows.Count = 0 Then
+        Dim tabla As DataTable
+        If PermisosService.EsDocente() AndAlso SesionService.IdDocenteVinculado > 0 Then
             tabla = EjecutarConsultaTabla(
-                "SELECT IdDocente, Apellidos & ', ' & Nombres AS NombreDocente " &
-                "FROM Docentes WHERE Estado = 'Activo' ORDER BY Apellidos, Nombres"
+                "SELECT IdDocente, Apellidos & ', ' & Nombres AS NombreDocente FROM Docentes WHERE IdDocente = ?",
+                SesionService.IdDocenteVinculado
             )
+            cmbDocenteAsistencia.Enabled = False
+        Else
+            Dim consultaRelacionados As String =
+                "SELECT DISTINCT d.IdDocente, d.Apellidos & ', ' & d.Nombres AS NombreDocente " &
+                "FROM Docentes d INNER JOIN Horarios h ON d.IdDocente = h.IdDocente " &
+                "WHERE h.IdPeriodo = ? AND h.IdCurso = ? AND d.Estado = 'Activo' " &
+                "ORDER BY d.Apellidos & ', ' & d.Nombres"
+            tabla = EjecutarConsultaTabla(consultaRelacionados, idPeriodo, idCurso)
+            If tabla.Rows.Count = 0 Then
+                tabla = EjecutarConsultaTabla(
+                    "SELECT IdDocente, Apellidos & ', ' & Nombres AS NombreDocente " &
+                    "FROM Docentes WHERE Estado = 'Activo' ORDER BY Apellidos, Nombres"
+                )
+            End If
+            cmbDocenteAsistencia.Enabled = True
         End If
 
         cmbDocenteAsistencia.DataSource = Nothing
@@ -209,18 +239,13 @@ Public Class FrmAsistencia
                     "LEFT JOIN Docentes d ON a.IdDocente = d.IdDocente " &
                     "WHERE a.IdPeriodo = ? AND a.IdCurso = ? AND a.Fecha >= ? AND a.Fecha < ?"
 
-                Dim tablaAsist As New DataTable()
-                Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                    Using comando As New OleDbCommand(consultaAsist, conexion)
-                        comando.Parameters.Add("@p1", OleDbType.Integer).Value = idPeriodo
-                        comando.Parameters.Add("@p2", OleDbType.Integer).Value = idCurso
-                        comando.Parameters.Add("@p3", OleDbType.Date).Value = fechaSeleccionada
-                        comando.Parameters.Add("@p4", OleDbType.Date).Value = fechaSeleccionada.AddDays(1)
-                        Using adaptador As New OleDbDataAdapter(comando)
-                            adaptador.Fill(tablaAsist)
-                        End Using
-                    End Using
-                End Using
+                Dim tablaAsist As DataTable = RepositorioGenerico.ConsultarTabla(
+                    consultaAsist,
+                    New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idPeriodo},
+                    New OleDbParameter("@p2", OleDbType.Integer) With {.Value = idCurso},
+                    New OleDbParameter("@p3", OleDbType.Date) With {.Value = fechaSeleccionada},
+                    New OleDbParameter("@p4", OleDbType.Date) With {.Value = fechaSeleccionada.AddDays(1)}
+                )
 
                 Dim combinada As New DataTable()
                 combinada.Columns.Add("IdAsistenciaEst", GetType(Integer))
@@ -288,7 +313,7 @@ Public Class FrmAsistencia
 
             FormatearGridAsistencia()
         Catch ex As Exception
-            MessageBox.Show("Error al cargar asistencias:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistencia.CargarGrid", "No se pudieron cargar las asistencias.", ex)
         End Try
     End Sub
 
@@ -360,26 +385,32 @@ Public Class FrmAsistencia
             Return False
         End If
 
+        If PermisosService.EsDocente() AndAlso SesionService.IdDocenteVinculado > 0 Then
+            Dim idDocSel As Integer = Convert.ToInt32(cmbDocenteAsistencia.SelectedValue)
+            If idDocSel <> SesionService.IdDocenteVinculado Then
+                MessageBox.Show("Solo puede registrar asistencia en los cursos asignados a su usuario docente.", "Permiso docente", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return False
+            End If
+        End If
+
         Return True
     End Function
 
-    Private Function ExisteAsistenciaFecha(idEstudiante As Integer, idCurso As Integer, idPeriodo As Integer, fecha As Date, idExcluir As Integer) As Boolean
+    Public Shared Function ExisteAsistenciaFecha(idEstudiante As Integer, idCurso As Integer, idPeriodo As Integer, fecha As Date, idExcluir As Integer) As Boolean
         Dim consulta As String =
             "SELECT COUNT(*) FROM AsistenciaEstudiantil " &
             "WHERE IdEstudiante = ? AND IdCurso = ? AND IdPeriodo = ? AND Fecha >= ? AND Fecha < ? AND IdAsistenciaEst <> ?"
 
-        Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-            Using comando As New OleDbCommand(consulta, conexion)
-                comando.Parameters.Add("@p1", OleDbType.Integer).Value = idEstudiante
-                comando.Parameters.Add("@p2", OleDbType.Integer).Value = idCurso
-                comando.Parameters.Add("@p3", OleDbType.Integer).Value = idPeriodo
-                comando.Parameters.Add("@p4", OleDbType.Date).Value = fecha.Date
-                comando.Parameters.Add("@p5", OleDbType.Date).Value = fecha.Date.AddDays(1)
-                comando.Parameters.Add("@p6", OleDbType.Integer).Value = idExcluir
-                conexion.Open()
-                Return Convert.ToInt32(comando.ExecuteScalar()) > 0
-            End Using
-        End Using
+        Dim res As Object = RepositorioGenerico.EjecutarEscalar(
+            consulta,
+            New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idEstudiante},
+            New OleDbParameter("@p2", OleDbType.Integer) With {.Value = idCurso},
+            New OleDbParameter("@p3", OleDbType.Integer) With {.Value = idPeriodo},
+            New OleDbParameter("@p4", OleDbType.Date) With {.Value = fecha.Date},
+            New OleDbParameter("@p5", OleDbType.Date) With {.Value = fecha.Date.AddDays(1)},
+            New OleDbParameter("@p6", OleDbType.Integer) With {.Value = idExcluir}
+        )
+        Return Convert.ToInt32(res) > 0
     End Function
 
     Private Sub btnGuardarAsistencia_Click(sender As Object, e As EventArgs) Handles btnGuardarAsistencia.Click
@@ -393,7 +424,7 @@ Public Class FrmAsistencia
             Dim fecha As Date = dtpFechaAsistencia.Value.Date
 
             If ExisteAsistenciaFecha(idEstudiante, idCurso, idPeriodo, fecha, 0) Then
-                MessageBox.Show("Ya existe un registro de asistencia para este estudiante en la fecha seleccionada. Utilice 'Modificar asistencia'.", "Registro existente", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                MessageBox.Show("Ya existe un registro de asistencia para este estudiante, curso y fecha. Utilice 'Modificar'.", "Asistencia duplicada", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Return
             End If
 
@@ -402,31 +433,23 @@ Public Class FrmAsistencia
                 "(IdEstudiante, IdCurso, IdPeriodo, IdDocente, Fecha, EstadoAsistencia, Observacion, IdUsuarioRegistro) " &
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
 
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idEstudiante
-                    comando.Parameters.Add("@p2", OleDbType.Integer).Value = idCurso
-                    comando.Parameters.Add("@p3", OleDbType.Integer).Value = idPeriodo
-                    comando.Parameters.Add("@p4", OleDbType.Integer).Value = idDocente
-                    comando.Parameters.Add("@p5", OleDbType.Date).Value = fecha
-                    comando.Parameters.Add("@p6", OleDbType.VarWChar).Value = cmbEstadoAsistencia.Text
-                    comando.Parameters.Add("@p7", OleDbType.VarWChar).Value = txtObservacionAsistencia.Text.Trim()
-                    If ModuleSesion.IdUsuarioActual > 0 Then
-                        comando.Parameters.Add("@p8", OleDbType.Integer).Value = ModuleSesion.IdUsuarioActual
-                    Else
-                        comando.Parameters.Add("@p8", OleDbType.Integer).Value = DBNull.Value
-                    End If
-
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
+            RepositorioGenerico.EjecutarComando(
+                consulta,
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idEstudiante},
+                New OleDbParameter("@p2", OleDbType.Integer) With {.Value = idCurso},
+                New OleDbParameter("@p3", OleDbType.Integer) With {.Value = idPeriodo},
+                New OleDbParameter("@p4", OleDbType.Integer) With {.Value = idDocente},
+                New OleDbParameter("@p5", OleDbType.Date) With {.Value = fecha},
+                New OleDbParameter("@p6", OleDbType.VarWChar) With {.Value = cmbEstadoAsistencia.Text},
+                New OleDbParameter("@p7", OleDbType.VarWChar) With {.Value = txtObservacionAsistencia.Text.Trim()},
+                New OleDbParameter("@p8", OleDbType.Integer) With {.Value = If(SesionService.IdUsuarioActual > 0, CObj(SesionService.IdUsuarioActual), DBNull.Value)}
+            )
 
             MessageBox.Show("Asistencia registrada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarAsistenciasGrid(idPeriodo, idCurso)
             LimpiarCamposDetalle()
         Catch ex As Exception
-            MessageBox.Show("No se pudo guardar la asistencia:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistencia.Guardar", "No se pudo guardar la asistencia.", ex)
         End Try
     End Sub
 
@@ -456,32 +479,24 @@ Public Class FrmAsistencia
                 "EstadoAsistencia = ?, Observacion = ?, IdUsuarioRegistro = ? " &
                 "WHERE IdAsistenciaEst = ?"
 
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idEstudiante
-                    comando.Parameters.Add("@p2", OleDbType.Integer).Value = idCurso
-                    comando.Parameters.Add("@p3", OleDbType.Integer).Value = idPeriodo
-                    comando.Parameters.Add("@p4", OleDbType.Integer).Value = idDocente
-                    comando.Parameters.Add("@p5", OleDbType.Date).Value = fecha
-                    comando.Parameters.Add("@p6", OleDbType.VarWChar).Value = cmbEstadoAsistencia.Text
-                    comando.Parameters.Add("@p7", OleDbType.VarWChar).Value = txtObservacionAsistencia.Text.Trim()
-                    If ModuleSesion.IdUsuarioActual > 0 Then
-                        comando.Parameters.Add("@p8", OleDbType.Integer).Value = ModuleSesion.IdUsuarioActual
-                    Else
-                        comando.Parameters.Add("@p8", OleDbType.Integer).Value = DBNull.Value
-                    End If
-                    comando.Parameters.Add("@p9", OleDbType.Integer).Value = idAsistenciaSeleccionada
-
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
+            RepositorioGenerico.EjecutarComando(
+                consulta,
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idEstudiante},
+                New OleDbParameter("@p2", OleDbType.Integer) With {.Value = idCurso},
+                New OleDbParameter("@p3", OleDbType.Integer) With {.Value = idPeriodo},
+                New OleDbParameter("@p4", OleDbType.Integer) With {.Value = idDocente},
+                New OleDbParameter("@p5", OleDbType.Date) With {.Value = fecha},
+                New OleDbParameter("@p6", OleDbType.VarWChar) With {.Value = cmbEstadoAsistencia.Text},
+                New OleDbParameter("@p7", OleDbType.VarWChar) With {.Value = txtObservacionAsistencia.Text.Trim()},
+                New OleDbParameter("@p8", OleDbType.Integer) With {.Value = If(SesionService.IdUsuarioActual > 0, CObj(SesionService.IdUsuarioActual), DBNull.Value)},
+                New OleDbParameter("@p9", OleDbType.Integer) With {.Value = idAsistenciaSeleccionada}
+            )
 
             MessageBox.Show("Asistencia modificada correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             CargarAsistenciasGrid(idPeriodo, idCurso)
             LimpiarCamposDetalle()
         Catch ex As Exception
-            MessageBox.Show("No se pudo modificar la asistencia:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistencia.Modificar", "No se pudo modificar la asistencia.", ex)
         End Try
     End Sub
 
@@ -496,14 +511,10 @@ Public Class FrmAsistencia
         End If
 
         Try
-            Dim consulta As String = "DELETE FROM AsistenciaEstudiantil WHERE IdAsistenciaEst = ?"
-            Using conexion As New OleDbConnection(ModuleConexion.CadenaConexion)
-                Using comando As New OleDbCommand(consulta, conexion)
-                    comando.Parameters.Add("@p1", OleDbType.Integer).Value = idAsistenciaSeleccionada
-                    conexion.Open()
-                    comando.ExecuteNonQuery()
-                End Using
-            End Using
+            RepositorioGenerico.EjecutarComando(
+                "DELETE FROM AsistenciaEstudiantil WHERE IdAsistenciaEst = ?",
+                New OleDbParameter("@p1", OleDbType.Integer) With {.Value = idAsistenciaSeleccionada}
+            )
 
             MessageBox.Show("Registro de asistencia eliminado correctamente.", "Proceso completado", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Dim idPeriodo As Integer = Convert.ToInt32(cmbPeriodoAsistencia.SelectedValue)
@@ -511,7 +522,7 @@ Public Class FrmAsistencia
             CargarAsistenciasGrid(idPeriodo, idCurso)
             LimpiarCamposDetalle()
         Catch ex As Exception
-            MessageBox.Show("No se pudo eliminar la asistencia:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistencia.Eliminar", "No se pudo eliminar la asistencia.", ex)
         End Try
     End Sub
 
@@ -527,7 +538,7 @@ Public Class FrmAsistencia
 
             If fila.Cells("IdDocente").Value IsNot Nothing AndAlso Not IsDBNull(fila.Cells("IdDocente").Value) Then
                 Dim idDocente As Integer = Convert.ToInt32(fila.Cells("IdDocente").Value)
-                If idDocente > 0 Then
+                If idDocente > 0 AndAlso cmbDocenteAsistencia.Enabled Then
                     cmbDocenteAsistencia.SelectedValue = idDocente
                 End If
             End If
@@ -545,7 +556,7 @@ Public Class FrmAsistencia
 
             txtObservacionAsistencia.Text = fila.Cells("Observacion").Value.ToString()
         Catch ex As Exception
-            MessageBox.Show("No se pudo seleccionar la fila:" & Environment.NewLine & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ModuleEstilos.MostrarErrorAmigable("FrmAsistencia.Seleccionar", "No se pudo seleccionar la fila.", ex)
         End Try
     End Sub
 

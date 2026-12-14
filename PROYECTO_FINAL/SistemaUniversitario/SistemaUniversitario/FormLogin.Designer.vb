@@ -129,7 +129,7 @@ Partial Class FormLogin
         Guna2TextBox2.IconRightSize = New Size(30, 30)
         Guna2TextBox2.Location = New Point(81, 234)
         Guna2TextBox2.Name = "Guna2TextBox2"
-        Guna2TextBox2.PlaceholderText = "🔒 Ingrese su contraseña"
+        Guna2TextBox2.PlaceholderText = "Ingrese su contraseña"
         Guna2TextBox2.SelectedText = ""
         Guna2TextBox2.ShadowDecoration.CustomizableEdges = CustomizableEdges6
         Guna2TextBox2.Size = New Size(358, 45)
@@ -150,7 +150,7 @@ Partial Class FormLogin
         Guna2TextBox1.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         Guna2TextBox1.Location = New Point(81, 131)
         Guna2TextBox1.Name = "Guna2TextBox1"
-        Guna2TextBox1.PlaceholderText = "👤 Ingrese su usuario"
+        Guna2TextBox1.PlaceholderText = "Ingrese su usuario"
         Guna2TextBox1.SelectedText = ""
         Guna2TextBox1.ShadowDecoration.CustomizableEdges = CustomizableEdges8
         Guna2TextBox1.Size = New Size(358, 45)

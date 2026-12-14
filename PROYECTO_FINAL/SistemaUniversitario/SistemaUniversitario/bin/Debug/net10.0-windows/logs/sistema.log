@@ -1,0 +1,57 @@
+﻿--------------------------------------------------------------------------------
+Fecha/Hora : 2026-12-14 12:30:40
+Módulo     : FormLogin.MigracionHash
+Contexto   : admin
+Excepción  : System.Data.OleDb.OleDbException
+Mensaje    : El campo es demasiado pequeño para aceptar la cantidad de datos que intenta agregar. Intente insertar o pegar menos datos.
+StackTrace :    at System.Data.OleDb.OleDbCommand.ExecuteCommandTextErrorHandling(OleDbHResult hr)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandTextForSingleResult(tagDBPARAMS dbParams, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommand(CommandBehavior behavior, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteReaderInternal(CommandBehavior behavior, String method)
+   at System.Data.OleDb.OleDbCommand.ExecuteNonQuery()
+   at SistemaUniversitario.FormLogin.IniciarSesion() in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\FormLogin.vb:line 305
+[2026-12-14 12:30:40] [SesionService] Inicio de sesión: Usuario='admin', Rol='Administrador'.
+[2026-12-14 12:51:36] [SesionService] Cierre de sesión: Usuario='admin'.
+--------------------------------------------------------------------------------
+Fecha/Hora : 2026-12-14 12:52:17
+Módulo     : FormLogin.MigracionHash
+Contexto   : admin
+Excepción  : System.Data.OleDb.OleDbException
+Mensaje    : El campo es demasiado pequeño para aceptar la cantidad de datos que intenta agregar. Intente insertar o pegar menos datos.
+StackTrace :    at System.Data.OleDb.OleDbCommand.ExecuteCommandTextErrorHandling(OleDbHResult hr)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandTextForSingleResult(tagDBPARAMS dbParams, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommand(CommandBehavior behavior, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteReaderInternal(CommandBehavior behavior, String method)
+   at System.Data.OleDb.OleDbCommand.ExecuteNonQuery()
+   at SistemaUniversitario.FormLogin.IniciarSesion() in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\FormLogin.vb:line 305
+[2026-12-14 12:52:17] [SesionService] Inicio de sesión: Usuario='admin', Rol='Administrador'.
+[2026-12-14 13:00:11] [SesionService] Cierre de sesión: Usuario='admin'.
+--------------------------------------------------------------------------------
+Fecha/Hora : 2026-12-14 13:02:23
+Módulo     : FormLogin.MigracionHash
+Contexto   : admin
+Excepción  : System.Data.OleDb.OleDbException
+Mensaje    : El campo es demasiado pequeño para aceptar la cantidad de datos que intenta agregar. Intente insertar o pegar menos datos.
+StackTrace :    at System.Data.OleDb.OleDbCommand.ExecuteCommandTextErrorHandling(OleDbHResult hr)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandTextForSingleResult(tagDBPARAMS dbParams, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommand(CommandBehavior behavior, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteReaderInternal(CommandBehavior behavior, String method)
+   at System.Data.OleDb.OleDbCommand.ExecuteNonQuery()
+   at SistemaUniversitario.FormLogin.IniciarSesion() in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\FormLogin.vb:line 305
+[2026-12-14 13:02:23] [SesionService] Inicio de sesión: Usuario='admin', Rol='Administrador'.
+[2026-12-14 13:04:22] [SesionService] Cierre de sesión: Usuario='admin'.
+--------------------------------------------------------------------------------
+Fecha/Hora : 2026-12-14 13:05:33
+Módulo     : FormLogin.MigracionHash
+Contexto   : admin
+Excepción  : System.Data.OleDb.OleDbException
+Mensaje    : El campo es demasiado pequeño para aceptar la cantidad de datos que intenta agregar. Intente insertar o pegar menos datos.
+StackTrace :    at System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteReaderInternal(CommandBehavior behavior, String method)
+   at System.Data.OleDb.OleDbCommand.ExecuteNonQuery()
+   at SistemaUniversitario.FormLogin.IniciarSesion() in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\FormLogin.vb:line 305
+[2026-12-14 13:05:33] [SesionService] Inicio de sesión: Usuario='admin', Rol='Administrador'.
+[2026-12-14 13:05:40] [SesionService] Cierre de sesión: Usuario='admin'.

@@ -958,7 +958,7 @@ Partial Class FormMantenimientoPersonas
         Label11.Name = "Label11"
         Label11.Size = New Size(60, 19)
         Label11.TabIndex = 11
-        Label11.Text = "Télefono"
+        Label11.Text = "Teléfono"
         ' 
         ' Label10
         ' 
@@ -1470,7 +1470,7 @@ Partial Class FormMantenimientoPersonas
         Label27.Name = "Label27"
         Label27.Size = New Size(60, 19)
         Label27.TabIndex = 34
-        Label27.Text = "Télefono"
+        Label27.Text = "Teléfono"
         ' 
         ' Label28
         ' 
