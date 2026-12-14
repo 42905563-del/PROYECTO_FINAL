@@ -1,4 +1,4 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class FormPrincipal
     Inherits System.Windows.Forms.Form
 
@@ -52,6 +52,8 @@ Partial Class FormPrincipal
         Dim CustomizableEdges27 As Guna.UI2.WinForms.Suite.CustomizableEdges = New Guna.UI2.WinForms.Suite.CustomizableEdges()
         Dim CustomizableEdges28 As Guna.UI2.WinForms.Suite.CustomizableEdges = New Guna.UI2.WinForms.Suite.CustomizableEdges()
         Dim CustomizableEdges29 As Guna.UI2.WinForms.Suite.CustomizableEdges = New Guna.UI2.WinForms.Suite.CustomizableEdges()
+        Dim CustomizableEdges30 As Guna.UI2.WinForms.Suite.CustomizableEdges = New Guna.UI2.WinForms.Suite.CustomizableEdges()
+        Dim CustomizableEdges31 As Guna.UI2.WinForms.Suite.CustomizableEdges = New Guna.UI2.WinForms.Suite.CustomizableEdges()
         pnlEncabezado = New Panel()
         PictureBox1 = New PictureBox()
         Label4 = New Label()
@@ -60,6 +62,7 @@ Partial Class FormPrincipal
         Label1 = New Label()
         pnlContenido = New Panel()
         Label26 = New Label()
+        btnAsistenciaPersonal = New Guna.UI2.WinForms.Guna2TileButton()
         btnCalificaciones = New Guna.UI2.WinForms.Guna2TileButton()
         btnAsistencia = New Guna.UI2.WinForms.Guna2TileButton()
         btnPagos = New Guna.UI2.WinForms.Guna2TileButton()
@@ -102,6 +105,7 @@ Partial Class FormPrincipal
         InicioToolStripMenuItem = New ToolStripMenuItem()
         PersonasToolStripMenuItem = New ToolStripMenuItem()
         MantenimientoDePersonasToolStripMenuItem = New ToolStripMenuItem()
+        AsistenciaPersonalDeApoyoToolStripMenuItem = New ToolStripMenuItem()
         SeparadorToolStripMenuItem = New ToolStripMenuItem()
         CerrarMenúToolStripMenuItem = New ToolStripMenuItem()
         AcadémicoToolStripMenuItem = New ToolStripMenuItem()
@@ -221,6 +225,7 @@ Partial Class FormPrincipal
         ' 
         pnlContenido.BackColor = Color.White
         pnlContenido.Controls.Add(Label26)
+        pnlContenido.Controls.Add(btnAsistenciaPersonal)
         pnlContenido.Controls.Add(btnCalificaciones)
         pnlContenido.Controls.Add(btnAsistencia)
         pnlContenido.Controls.Add(btnPagos)
@@ -256,6 +261,29 @@ Partial Class FormPrincipal
         Label26.TabIndex = 14
         Label26.Text = "Accesos rápidos"
         ' 
+        ' btnAsistenciaPersonal
+        ' 
+        btnAsistenciaPersonal.BorderColor = Color.FromArgb(CByte(226), CByte(232), CByte(240))
+        btnAsistenciaPersonal.BorderRadius = 8
+        btnAsistenciaPersonal.BorderThickness = 1
+        btnAsistenciaPersonal.Cursor = Cursors.Hand
+        btnAsistenciaPersonal.CustomizableEdges = CustomizableEdges30
+        btnAsistenciaPersonal.DisabledState.BorderColor = Color.DarkGray
+        btnAsistenciaPersonal.DisabledState.CustomBorderColor = Color.DarkGray
+        btnAsistenciaPersonal.DisabledState.FillColor = Color.FromArgb(CByte(169), CByte(169), CByte(169))
+        btnAsistenciaPersonal.DisabledState.ForeColor = Color.FromArgb(CByte(141), CByte(141), CByte(141))
+        btnAsistenciaPersonal.FillColor = Color.White
+        btnAsistenciaPersonal.Font = New Font("Segoe UI", 9F)
+        btnAsistenciaPersonal.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
+        btnAsistenciaPersonal.Image = My.Resources.Resources.asistencia
+        btnAsistenciaPersonal.ImageSize = New Size(40, 40)
+        btnAsistenciaPersonal.Location = New Point(1245, 488)
+        btnAsistenciaPersonal.Name = "btnAsistenciaPersonal"
+        btnAsistenciaPersonal.ShadowDecoration.CustomizableEdges = CustomizableEdges31
+        btnAsistenciaPersonal.Size = New Size(158, 115)
+        btnAsistenciaPersonal.TabIndex = 15
+        btnAsistenciaPersonal.Text = "Asistencia Personal de Apoyo"
+        ' 
         ' btnCalificaciones
         ' 
         btnCalificaciones.BorderColor = Color.FromArgb(CByte(226), CByte(232), CByte(240))
@@ -272,10 +300,10 @@ Partial Class FormPrincipal
         btnCalificaciones.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
         btnCalificaciones.Image = My.Resources.Resources.calificaciones
         btnCalificaciones.ImageSize = New Size(40, 40)
-        btnCalificaciones.Location = New Point(1208, 488)
+        btnCalificaciones.Location = New Point(1069, 488)
         btnCalificaciones.Name = "btnCalificaciones"
         btnCalificaciones.ShadowDecoration.CustomizableEdges = CustomizableEdges2
-        btnCalificaciones.Size = New Size(180, 115)
+        btnCalificaciones.Size = New Size(158, 115)
         btnCalificaciones.TabIndex = 13
         btnCalificaciones.Text = "Calificaciones"
         ' 
@@ -295,10 +323,10 @@ Partial Class FormPrincipal
         btnAsistencia.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
         btnAsistencia.Image = My.Resources.Resources.asistencia
         btnAsistencia.ImageSize = New Size(40, 40)
-        btnAsistencia.Location = New Point(1001, 488)
+        btnAsistencia.Location = New Point(893, 488)
         btnAsistencia.Name = "btnAsistencia"
         btnAsistencia.ShadowDecoration.CustomizableEdges = CustomizableEdges4
-        btnAsistencia.Size = New Size(180, 115)
+        btnAsistencia.Size = New Size(158, 115)
         btnAsistencia.TabIndex = 12
         btnAsistencia.Text = "Asistencia"
         ' 
@@ -318,10 +346,10 @@ Partial Class FormPrincipal
         btnPagos.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
         btnPagos.Image = My.Resources.Resources.pagos
         btnPagos.ImageSize = New Size(40, 40)
-        btnPagos.Location = New Point(805, 488)
+        btnPagos.Location = New Point(717, 488)
         btnPagos.Name = "btnPagos"
         btnPagos.ShadowDecoration.CustomizableEdges = CustomizableEdges6
-        btnPagos.Size = New Size(180, 115)
+        btnPagos.Size = New Size(158, 115)
         btnPagos.TabIndex = 11
         btnPagos.Text = "Pagos"
         ' 
@@ -341,10 +369,10 @@ Partial Class FormPrincipal
         btnMatricula.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
         btnMatricula.Image = My.Resources.Resources.matricula
         btnMatricula.ImageSize = New Size(40, 40)
-        btnMatricula.Location = New Point(609, 488)
+        btnMatricula.Location = New Point(541, 488)
         btnMatricula.Name = "btnMatricula"
         btnMatricula.ShadowDecoration.CustomizableEdges = CustomizableEdges8
-        btnMatricula.Size = New Size(180, 115)
+        btnMatricula.Size = New Size(158, 115)
         btnMatricula.TabIndex = 10
         btnMatricula.Text = "Matrícula"
         ' 
@@ -364,10 +392,10 @@ Partial Class FormPrincipal
         btnHorarios.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
         btnHorarios.Image = My.Resources.Resources.horarios
         btnHorarios.ImageSize = New Size(40, 40)
-        btnHorarios.Location = New Point(413, 488)
+        btnHorarios.Location = New Point(365, 488)
         btnHorarios.Name = "btnHorarios"
         btnHorarios.ShadowDecoration.CustomizableEdges = CustomizableEdges10
-        btnHorarios.Size = New Size(180, 115)
+        btnHorarios.Size = New Size(158, 115)
         btnHorarios.TabIndex = 9
         btnHorarios.Text = "Horarios"
         ' 
@@ -387,10 +415,10 @@ Partial Class FormPrincipal
         btnMantenimientoAca.ForeColor = Color.FromArgb(CByte(10), CByte(37), CByte(64))
         btnMantenimientoAca.Image = My.Resources.Resources.Icono_circular_de_birrete_azul5
         btnMantenimientoAca.ImageSize = New Size(50, 50)
-        btnMantenimientoAca.Location = New Point(214, 488)
+        btnMantenimientoAca.Location = New Point(189, 488)
         btnMantenimientoAca.Name = "btnMantenimientoAca"
         btnMantenimientoAca.ShadowDecoration.CustomizableEdges = CustomizableEdges12
-        btnMantenimientoAca.Size = New Size(180, 115)
+        btnMantenimientoAca.Size = New Size(158, 115)
         btnMantenimientoAca.TabIndex = 8
         btnMantenimientoAca.Text = "Mantenimiento Académico"
         ' 
@@ -415,7 +443,7 @@ Partial Class FormPrincipal
         btnMantenimientoper.Location = New Point(13, 488)
         btnMantenimientoper.Name = "btnMantenimientoper"
         btnMantenimientoper.ShadowDecoration.CustomizableEdges = CustomizableEdges14
-        btnMantenimientoper.Size = New Size(180, 115)
+        btnMantenimientoper.Size = New Size(158, 115)
         btnMantenimientoper.TabIndex = 7
         btnMantenimientoper.Text = "Mantenimiento de Personas"
         ' 
@@ -824,7 +852,7 @@ Partial Class FormPrincipal
         ' 
         ' PersonasToolStripMenuItem
         ' 
-        PersonasToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {MantenimientoDePersonasToolStripMenuItem, SeparadorToolStripMenuItem, CerrarMenúToolStripMenuItem})
+        PersonasToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {MantenimientoDePersonasToolStripMenuItem, AsistenciaPersonalDeApoyoToolStripMenuItem, SeparadorToolStripMenuItem, CerrarMenúToolStripMenuItem})
         PersonasToolStripMenuItem.ForeColor = Color.Navy
         PersonasToolStripMenuItem.Name = "PersonasToolStripMenuItem"
         PersonasToolStripMenuItem.Size = New Size(129, 27)
@@ -836,6 +864,13 @@ Partial Class FormPrincipal
         MantenimientoDePersonasToolStripMenuItem.Name = "MantenimientoDePersonasToolStripMenuItem"
         MantenimientoDePersonasToolStripMenuItem.Size = New Size(308, 28)
         MantenimientoDePersonasToolStripMenuItem.Text = "Mantenimiento de personas"
+        ' 
+        ' AsistenciaPersonalDeApoyoToolStripMenuItem
+        ' 
+        AsistenciaPersonalDeApoyoToolStripMenuItem.ForeColor = Color.Navy
+        AsistenciaPersonalDeApoyoToolStripMenuItem.Name = "AsistenciaPersonalDeApoyoToolStripMenuItem"
+        AsistenciaPersonalDeApoyoToolStripMenuItem.Size = New Size(308, 28)
+        AsistenciaPersonalDeApoyoToolStripMenuItem.Text = "Asistencia Personal de Apoyo"
         ' 
         ' SeparadorToolStripMenuItem
         ' 
@@ -1088,6 +1123,7 @@ Partial Class FormPrincipal
         Controls.Add(pnlContenido)
         Controls.Add(pnlEncabezado)
         Name = "FormPrincipal"
+        StartPosition = FormStartPosition.CenterScreen
         Text = "FormPrincipal"
         pnlEncabezado.ResumeLayout(False)
         pnlEncabezado.PerformLayout()
@@ -1132,6 +1168,7 @@ Partial Class FormPrincipal
     Friend WithEvents AyudaToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents CerrarSesiónToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents MantenimientoDePersonasToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents AsistenciaPersonalDeApoyoToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents SeparadorToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents CerrarMenúToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents MantenimientoAcadémicoToolStripMenuItem As ToolStripMenuItem
@@ -1199,5 +1236,6 @@ Partial Class FormPrincipal
     Friend WithEvents btnMatricula As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents btnHorarios As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents btnMantenimientoAca As Guna.UI2.WinForms.Guna2TileButton
+    Friend WithEvents btnAsistenciaPersonal As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents Label26 As Label
 End Class

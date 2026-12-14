@@ -1,4 +1,4 @@
-﻿Imports System.Data.OleDb
+Imports System.Data.OleDb
 Imports System.Globalization
 
 Public Class FormPrincipal
@@ -20,8 +20,37 @@ Public Class FormPrincipal
 
     End Sub
 
+    Private Sub AsistenciaPersonalDeApoyoToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AsistenciaPersonalDeApoyoToolStripMenuItem.Click
+        Dim formulario As New FrmAsistenciaPersonal()
+        formulario.ShowDialog()
+    End Sub
+
     Private Sub MantenimientoAcadémicoToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles MantenimientoAcadémicoToolStripMenuItem.Click
         Dim formulario As New FrmMantenimientoAcademico()
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub CarrerasToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CarrerasToolStripMenuItem.Click
+        Dim formulario As New FrmMantenimientoAcademico()
+        formulario.PestanaInicial = 0
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub CursosToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CursosToolStripMenuItem.Click
+        Dim formulario As New FrmMantenimientoAcademico()
+        formulario.PestanaInicial = 1
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub PeriodosAcadémicosToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PeriodosAcadémicosToolStripMenuItem.Click
+        Dim formulario As New FrmMantenimientoAcademico()
+        formulario.PestanaInicial = 2
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub AulasToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AulasToolStripMenuItem.Click
+        Dim formulario As New FrmMantenimientoAcademico()
+        formulario.PestanaInicial = 3
         formulario.ShowDialog()
     End Sub
 
@@ -66,7 +95,36 @@ Public Class FormPrincipal
         Dim formulario As New FrmReportes()
         formulario.TipoReporte = "Estudiantes"
         formulario.ShowDialog()
+    End Sub
 
+    Private Sub MatrículasToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles MatrículasToolStripMenuItem1.Click
+        Dim formulario As New FrmReportes()
+        formulario.TipoReporte = "Matrículas"
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub PagosToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles PagosToolStripMenuItem1.Click
+        Dim formulario As New FrmReportes()
+        formulario.TipoReporte = "Pagos"
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub AsistenciaToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles AsistenciaToolStripMenuItem1.Click
+        Dim formulario As New FrmReportes()
+        formulario.TipoReporte = "Asistencia"
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub CalificacionesToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CalificacionesToolStripMenuItem1.Click
+        Dim formulario As New FrmReportes()
+        formulario.TipoReporte = "Calificaciones"
+        formulario.ShowDialog()
+    End Sub
+
+    Private Sub HorariosToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles HorariosToolStripMenuItem.Click
+        Dim formulario As New FrmReportes()
+        formulario.TipoReporte = "Horarios"
+        formulario.ShowDialog()
     End Sub
 
     Private Sub FormPrincipal_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -104,6 +162,15 @@ Public Class FormPrincipal
                 ConsultasToolStripMenuItem.Enabled = True
                 ReportesToolStripMenuItem.Enabled = True
 
+                btnMantenimientoper.Enabled = True
+                btnMantenimientoAca.Enabled = True
+                btnHorarios.Enabled = True
+                btnMatricula.Enabled = True
+                btnPagos.Enabled = True
+                btnAsistencia.Enabled = True
+                btnCalificaciones.Enabled = True
+                btnAsistenciaPersonal.Enabled = True
+
             Case "Secretaría"
 
                 PersonasToolStripMenuItem.Enabled = True
@@ -112,6 +179,15 @@ Public Class FormPrincipal
                 EvaluacionToolStripMenuItem.Enabled = False
                 ConsultasToolStripMenuItem.Enabled = True
                 ReportesToolStripMenuItem.Enabled = True
+
+                btnMantenimientoper.Enabled = True
+                btnMantenimientoAca.Enabled = True
+                btnHorarios.Enabled = True
+                btnMatricula.Enabled = True
+                btnPagos.Enabled = True
+                btnAsistencia.Enabled = False
+                btnCalificaciones.Enabled = False
+                btnAsistenciaPersonal.Enabled = True
 
             Case "Docente"
 
@@ -122,6 +198,15 @@ Public Class FormPrincipal
                 ConsultasToolStripMenuItem.Enabled = True
                 ReportesToolStripMenuItem.Enabled = True
 
+                btnMantenimientoper.Enabled = False
+                btnMantenimientoAca.Enabled = False
+                btnHorarios.Enabled = False
+                btnMatricula.Enabled = False
+                btnPagos.Enabled = False
+                btnAsistencia.Enabled = True
+                btnCalificaciones.Enabled = True
+                btnAsistenciaPersonal.Enabled = False
+
             Case "Estudiante"
 
                 PersonasToolStripMenuItem.Enabled = False
@@ -131,6 +216,15 @@ Public Class FormPrincipal
                 ConsultasToolStripMenuItem.Enabled = True
                 ReportesToolStripMenuItem.Enabled = False
 
+                btnMantenimientoper.Enabled = False
+                btnMantenimientoAca.Enabled = False
+                btnHorarios.Enabled = False
+                btnMatricula.Enabled = False
+                btnPagos.Enabled = False
+                btnAsistencia.Enabled = False
+                btnCalificaciones.Enabled = False
+                btnAsistenciaPersonal.Enabled = False
+
             Case Else
 
                 PersonasToolStripMenuItem.Enabled = False
@@ -139,6 +233,15 @@ Public Class FormPrincipal
                 EvaluacionToolStripMenuItem.Enabled = False
                 ConsultasToolStripMenuItem.Enabled = False
                 ReportesToolStripMenuItem.Enabled = False
+
+                btnMantenimientoper.Enabled = False
+                btnMantenimientoAca.Enabled = False
+                btnHorarios.Enabled = False
+                btnMatricula.Enabled = False
+                btnPagos.Enabled = False
+                btnAsistencia.Enabled = False
+                btnCalificaciones.Enabled = False
+                btnAsistenciaPersonal.Enabled = False
 
         End Select
 
@@ -296,44 +399,44 @@ Public Class FormPrincipal
             ModuleConexion.CadenaConexion
         )
 
-            Dim consulta As String =
-                "SELECT EstadoAsistencia FROM Asistencias"
+            conexion.Open()
 
-            Using comando As New OleDbCommand(
-                consulta,
-                conexion
-            )
+            Dim total As Integer = 0
+            Dim presentes As Integer = 0
 
-                conexion.Open()
+            Dim consultaNueva As String =
+                "SELECT EstadoAsistencia FROM AsistenciaEstudiantil"
 
-                Using lector As OleDbDataReader =
-                    comando.ExecuteReader()
-
-                    Dim total As Integer = 0
-                    Dim presentes As Integer = 0
-
+            Using comando As New OleDbCommand(consultaNueva, conexion)
+                Using lector As OleDbDataReader = comando.ExecuteReader()
                     While lector.Read()
-
                         total += 1
-
-                        If lector("EstadoAsistencia").ToString() =
-                           "Presente" Then
-
+                        If lector("EstadoAsistencia").ToString() = "Presente" Then
                             presentes += 1
-
                         End If
-
                     End While
-
-                    If total = 0 Then
-                        Return 0
-                    End If
-
-                    Return (presentes * 100.0) / total
-
                 End Using
-
             End Using
+
+            If total = 0 Then
+                Dim consultaLegacy As String = "SELECT EstadoAsistencia FROM Asistencias"
+                Using comandoLegacy As New OleDbCommand(consultaLegacy, conexion)
+                    Using lectorLegacy As OleDbDataReader = comandoLegacy.ExecuteReader()
+                        While lectorLegacy.Read()
+                            total += 1
+                            If lectorLegacy("EstadoAsistencia").ToString() = "Presente" Then
+                                presentes += 1
+                            End If
+                        End While
+                    End Using
+                End Using
+            End If
+
+            If total = 0 Then
+                Return 0
+            End If
+
+            Return (presentes * 100.0) / total
 
         End Using
 
@@ -516,6 +619,8 @@ Public Class FormPrincipal
 
             End Using
 
+            CargarIndicadores()
+
         Catch ex As Exception
 
             MessageBox.Show(
@@ -527,6 +632,22 @@ Public Class FormPrincipal
                 MessageBoxIcon.Error
             )
 
+        End Try
+    End Sub
+
+    Private Sub btnAsistenciaPersonal_Click(sender As Object, e As EventArgs) Handles btnAsistenciaPersonal.Click
+        Try
+            Dim formulario As New FrmAsistenciaPersonal()
+            formulario.ShowDialog()
+        Catch ex As Exception
+            MessageBox.Show(
+                "No se pudo abrir la asistencia de personal de apoyo." &
+                Environment.NewLine &
+                ex.Message,
+                "Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
         End Try
     End Sub
 End Class
