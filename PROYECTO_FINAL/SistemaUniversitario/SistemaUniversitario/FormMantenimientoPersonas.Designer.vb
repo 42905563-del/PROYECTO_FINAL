@@ -226,7 +226,7 @@ Partial Class FormMantenimientoPersonas
         TabControl1.Margin = New Padding(3, 2, 3, 2)
         TabControl1.Name = "TabControl1"
         TabControl1.SelectedIndex = 0
-        TabControl1.Size = New Size(774, 620)
+        TabControl1.Size = New Size(774, 715)
         TabControl1.TabIndex = 0
         ' 
         ' TabPage1
@@ -257,7 +257,7 @@ Partial Class FormMantenimientoPersonas
         TabPage1.Margin = New Padding(3, 2, 3, 2)
         TabPage1.Name = "TabPage1"
         TabPage1.Padding = New Padding(3, 2, 3, 2)
-        TabPage1.Size = New Size(766, 588)
+        TabPage1.Size = New Size(766, 683)
         TabPage1.TabIndex = 0
         TabPage1.Text = "          👥 Usuarios                     "
         TabPage1.UseVisualStyleBackColor = True
@@ -265,9 +265,9 @@ Partial Class FormMantenimientoPersonas
         ' lblTotalUsuarios
         ' 
         lblTotalUsuarios.AutoSize = True
-        lblTotalUsuarios.Location = New Point(567, 352)
+        lblTotalUsuarios.Location = New Point(570, 402)
         lblTotalUsuarios.Name = "lblTotalUsuarios"
-        lblTotalUsuarios.Size = New Size(57, 19)
+        lblTotalUsuarios.Size = New Size(127, 19)
         lblTotalUsuarios.TabIndex = 57
         lblTotalUsuarios.Text = "Total de usuarios: 0"
         ' 
@@ -282,7 +282,7 @@ Partial Class FormMantenimientoPersonas
         btnBuscarUsuario.FillColor = Color.Transparent
         btnBuscarUsuario.Font = New Font("Segoe UI", 9F)
         btnBuscarUsuario.ForeColor = Color.White
-        btnBuscarUsuario.Location = New Point(473, 344)
+        btnBuscarUsuario.Location = New Point(476, 394)
         btnBuscarUsuario.Margin = New Padding(3, 2, 3, 2)
         btnBuscarUsuario.Name = "btnBuscarUsuario"
         btnBuscarUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges1
@@ -302,7 +302,7 @@ Partial Class FormMantenimientoPersonas
         txtBuscarUsuario.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtBuscarUsuario.Font = New Font("Segoe UI", 9F)
         txtBuscarUsuario.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtBuscarUsuario.Location = New Point(6, 344)
+        txtBuscarUsuario.Location = New Point(9, 394)
         txtBuscarUsuario.Name = "txtBuscarUsuario"
         txtBuscarUsuario.PlaceholderText = "Buscar por código, nombre o DNI..."
         txtBuscarUsuario.SelectedText = ""
@@ -335,13 +335,13 @@ Partial Class FormMantenimientoPersonas
         DataGridViewCellStyle3.WrapMode = DataGridViewTriState.False
         dgvUsuarios.DefaultCellStyle = DataGridViewCellStyle3
         dgvUsuarios.GridColor = Color.FromArgb(CByte(231), CByte(229), CByte(255))
-        dgvUsuarios.Location = New Point(3, 382)
+        dgvUsuarios.Location = New Point(6, 432)
         dgvUsuarios.Margin = New Padding(3, 2, 3, 2)
         dgvUsuarios.Name = "dgvUsuarios"
         dgvUsuarios.RowHeadersVisible = False
         dgvUsuarios.RowHeadersWidth = 51
         dgvUsuarios.RowTemplate.Height = 29
-        dgvUsuarios.Size = New Size(760, 185)
+        dgvUsuarios.Size = New Size(760, 231)
         dgvUsuarios.TabIndex = 54
         dgvUsuarios.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White
         dgvUsuarios.ThemeStyle.HeaderStyle.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
@@ -356,7 +356,7 @@ Partial Class FormMantenimientoPersonas
         Label15.BackColor = Color.FromArgb(CByte(232), CByte(241), CByte(252))
         Label15.Font = New Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label15.ForeColor = Color.Navy
-        Label15.Location = New Point(6, 316)
+        Label15.Location = New Point(9, 366)
         Label15.Name = "Label15"
         Label15.Size = New Size(805, 19)
         Label15.TabIndex = 53
@@ -371,13 +371,13 @@ Partial Class FormMantenimientoPersonas
         dtpFechaRegistro.FillColor = Color.White
         dtpFechaRegistro.Font = New Font("Segoe UI", 9F)
         dtpFechaRegistro.Format = DateTimePickerFormat.Long
-        dtpFechaRegistro.Location = New Point(166, 220)
+        dtpFechaRegistro.Location = New Point(163, 245)
         dtpFechaRegistro.Margin = New Padding(3, 2, 3, 2)
         dtpFechaRegistro.MaxDate = New Date(9998, 12, 31, 0, 0, 0, 0)
         dtpFechaRegistro.MinDate = New Date(1753, 1, 1, 0, 0, 0, 0)
         dtpFechaRegistro.Name = "dtpFechaRegistro"
         dtpFechaRegistro.ShadowDecoration.CustomizableEdges = CustomizableEdges5
-        dtpFechaRegistro.Size = New Size(229, 34)
+        dtpFechaRegistro.Size = New Size(255, 34)
         dtpFechaRegistro.TabIndex = 47
         dtpFechaRegistro.Value = New Date(2026, 11, 18, 22, 30, 52, 243)
         ' 
@@ -404,7 +404,7 @@ Partial Class FormMantenimientoPersonas
         btnLimpiarUsuario.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnLimpiarUsuario.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnLimpiarUsuario.ForeColor = Color.White
-        btnLimpiarUsuario.Location = New Point(632, 259)
+        btnLimpiarUsuario.Location = New Point(635, 309)
         btnLimpiarUsuario.Margin = New Padding(3, 2, 3, 2)
         btnLimpiarUsuario.Name = "btnLimpiarUsuario"
         btnLimpiarUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges7
@@ -423,7 +423,7 @@ Partial Class FormMantenimientoPersonas
         btnEliminarUsuario.FillColor = Color.FromArgb(CByte(184), CByte(41), CByte(47))
         btnEliminarUsuario.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnEliminarUsuario.ForeColor = Color.White
-        btnEliminarUsuario.Location = New Point(473, 259)
+        btnEliminarUsuario.Location = New Point(476, 309)
         btnEliminarUsuario.Margin = New Padding(3, 2, 3, 2)
         btnEliminarUsuario.Name = "btnEliminarUsuario"
         btnEliminarUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges9
@@ -442,7 +442,7 @@ Partial Class FormMantenimientoPersonas
         btnModificarUsuario.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnModificarUsuario.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnModificarUsuario.ForeColor = Color.White
-        btnModificarUsuario.Location = New Point(318, 259)
+        btnModificarUsuario.Location = New Point(321, 309)
         btnModificarUsuario.Margin = New Padding(3, 2, 3, 2)
         btnModificarUsuario.Name = "btnModificarUsuario"
         btnModificarUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges11
@@ -461,7 +461,7 @@ Partial Class FormMantenimientoPersonas
         btnGuardarUsuario.FillColor = Color.FromArgb(CByte(11), CByte(56), CByte(126))
         btnGuardarUsuario.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnGuardarUsuario.ForeColor = Color.White
-        btnGuardarUsuario.Location = New Point(164, 259)
+        btnGuardarUsuario.Location = New Point(167, 309)
         btnGuardarUsuario.Margin = New Padding(3, 2, 3, 2)
         btnGuardarUsuario.Name = "btnGuardarUsuario"
         btnGuardarUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges13
@@ -480,7 +480,7 @@ Partial Class FormMantenimientoPersonas
         btnNuevoUsuario.FillColor = Color.FromArgb(CByte(11), CByte(56), CByte(126))
         btnNuevoUsuario.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnNuevoUsuario.ForeColor = Color.White
-        btnNuevoUsuario.Location = New Point(15, 259)
+        btnNuevoUsuario.Location = New Point(18, 309)
         btnNuevoUsuario.Margin = New Padding(3, 2, 3, 2)
         btnNuevoUsuario.Name = "btnNuevoUsuario"
         btnNuevoUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges15
@@ -500,7 +500,7 @@ Partial Class FormMantenimientoPersonas
         cmbEstadoUsuario.Font = New Font("Segoe UI", 10F)
         cmbEstadoUsuario.ForeColor = Color.FromArgb(CByte(68), CByte(88), CByte(112))
         cmbEstadoUsuario.ItemHeight = 30
-        cmbEstadoUsuario.Location = New Point(166, 165)
+        cmbEstadoUsuario.Location = New Point(161, 193)
         cmbEstadoUsuario.Margin = New Padding(3, 2, 3, 2)
         cmbEstadoUsuario.Name = "cmbEstadoUsuario"
         cmbEstadoUsuario.ShadowDecoration.CustomizableEdges = CustomizableEdges17
@@ -519,7 +519,7 @@ Partial Class FormMantenimientoPersonas
         cmbRol.Font = New Font("Segoe UI", 10F)
         cmbRol.ForeColor = Color.FromArgb(CByte(68), CByte(88), CByte(112))
         cmbRol.ItemHeight = 30
-        cmbRol.Location = New Point(164, 119)
+        cmbRol.Location = New Point(161, 144)
         cmbRol.Margin = New Padding(3, 2, 3, 2)
         cmbRol.Name = "cmbRol"
         cmbRol.ShadowDecoration.CustomizableEdges = CustomizableEdges19
@@ -529,7 +529,7 @@ Partial Class FormMantenimientoPersonas
         ' Label16
         ' 
         Label16.AutoSize = True
-        Label16.Location = New Point(9, 177)
+        Label16.Location = New Point(4, 205)
         Label16.Name = "Label16"
         Label16.Size = New Size(50, 19)
         Label16.TabIndex = 35
@@ -538,7 +538,7 @@ Partial Class FormMantenimientoPersonas
         ' Label17
         ' 
         Label17.AutoSize = True
-        Label17.Location = New Point(9, 220)
+        Label17.Location = New Point(9, 260)
         Label17.Name = "Label17"
         Label17.Size = New Size(114, 19)
         Label17.TabIndex = 34
@@ -547,7 +547,7 @@ Partial Class FormMantenimientoPersonas
         ' Label18
         ' 
         Label18.AutoSize = True
-        Label18.Location = New Point(9, 131)
+        Label18.Location = New Point(6, 156)
         Label18.Name = "Label18"
         Label18.Size = New Size(28, 19)
         Label18.TabIndex = 33
@@ -565,7 +565,7 @@ Partial Class FormMantenimientoPersonas
         txtContraseña.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtContraseña.Font = New Font("Segoe UI", 9F)
         txtContraseña.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtContraseña.Location = New Point(164, 74)
+        txtContraseña.Location = New Point(161, 89)
         txtContraseña.Name = "txtContraseña"
         txtContraseña.PlaceholderText = ""
         txtContraseña.SelectedText = ""
@@ -585,18 +585,18 @@ Partial Class FormMantenimientoPersonas
         txtNombreusuario.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtNombreusuario.Font = New Font("Segoe UI", 9F)
         txtNombreusuario.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtNombreusuario.Location = New Point(164, 34)
+        txtNombreusuario.Location = New Point(161, 34)
         txtNombreusuario.Name = "txtNombreusuario"
         txtNombreusuario.PlaceholderText = ""
         txtNombreusuario.SelectedText = ""
         txtNombreusuario.ShadowDecoration.CustomizableEdges = CustomizableEdges23
-        txtNombreusuario.Size = New Size(229, 34)
+        txtNombreusuario.Size = New Size(404, 34)
         txtNombreusuario.TabIndex = 28
         ' 
         ' Label21
         ' 
         Label21.AutoSize = True
-        Label21.Location = New Point(15, 89)
+        Label21.Location = New Point(5, 104)
         Label21.Name = "Label21"
         Label21.Size = New Size(83, 19)
         Label21.TabIndex = 25
@@ -645,7 +645,7 @@ Partial Class FormMantenimientoPersonas
         TabPage2.Margin = New Padding(3, 2, 3, 2)
         TabPage2.Name = "TabPage2"
         TabPage2.Padding = New Padding(3, 2, 3, 2)
-        TabPage2.Size = New Size(766, 588)
+        TabPage2.Size = New Size(766, 683)
         TabPage2.TabIndex = 1
         TabPage2.Text = "                      👥 Estudiantes                  "
         TabPage2.UseVisualStyleBackColor = True
@@ -653,9 +653,9 @@ Partial Class FormMantenimientoPersonas
         ' lblEstudiantes
         ' 
         lblEstudiantes.AutoSize = True
-        lblEstudiantes.Location = New Point(569, 332)
+        lblEstudiantes.Location = New Point(568, 384)
         lblEstudiantes.Name = "lblEstudiantes"
-        lblEstudiantes.Size = New Size(57, 19)
+        lblEstudiantes.Size = New Size(146, 19)
         lblEstudiantes.TabIndex = 57
         lblEstudiantes.Text = "Total de estudiantes: 0"
         ' 
@@ -670,7 +670,7 @@ Partial Class FormMantenimientoPersonas
         btnBuscarEstudiantes.FillColor = Color.Transparent
         btnBuscarEstudiantes.Font = New Font("Segoe UI", 9F)
         btnBuscarEstudiantes.ForeColor = Color.White
-        btnBuscarEstudiantes.Location = New Point(475, 324)
+        btnBuscarEstudiantes.Location = New Point(474, 376)
         btnBuscarEstudiantes.Margin = New Padding(3, 2, 3, 2)
         btnBuscarEstudiantes.Name = "btnBuscarEstudiantes"
         btnBuscarEstudiantes.ShadowDecoration.CustomizableEdges = CustomizableEdges24
@@ -690,7 +690,7 @@ Partial Class FormMantenimientoPersonas
         txtBuscarEstudiantes.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtBuscarEstudiantes.Font = New Font("Segoe UI", 9F)
         txtBuscarEstudiantes.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtBuscarEstudiantes.Location = New Point(8, 324)
+        txtBuscarEstudiantes.Location = New Point(7, 376)
         txtBuscarEstudiantes.Name = "txtBuscarEstudiantes"
         txtBuscarEstudiantes.PlaceholderText = "Buscar por código, nombre o DNI..."
         txtBuscarEstudiantes.SelectedText = ""
@@ -722,13 +722,13 @@ Partial Class FormMantenimientoPersonas
         DataGridViewCellStyle6.WrapMode = DataGridViewTriState.False
         dgvEstudiantes.DefaultCellStyle = DataGridViewCellStyle6
         dgvEstudiantes.GridColor = Color.FromArgb(CByte(231), CByte(229), CByte(255))
-        dgvEstudiantes.Location = New Point(8, 385)
+        dgvEstudiantes.Location = New Point(9, 427)
         dgvEstudiantes.Margin = New Padding(3, 2, 3, 2)
         dgvEstudiantes.Name = "dgvEstudiantes"
         dgvEstudiantes.RowHeadersVisible = False
         dgvEstudiantes.RowHeadersWidth = 51
         dgvEstudiantes.RowTemplate.Height = 29
-        dgvEstudiantes.Size = New Size(746, 190)
+        dgvEstudiantes.Size = New Size(746, 231)
         dgvEstudiantes.TabIndex = 54
         dgvEstudiantes.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White
         dgvEstudiantes.ThemeStyle.HeaderStyle.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
@@ -742,7 +742,7 @@ Partial Class FormMantenimientoPersonas
         Label23.BackColor = Color.FromArgb(CByte(232), CByte(241), CByte(252))
         Label23.Font = New Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label23.ForeColor = Color.Navy
-        Label23.Location = New Point(8, 296)
+        Label23.Location = New Point(7, 348)
         Label23.Name = "Label23"
         Label23.Size = New Size(824, 19)
         Label23.TabIndex = 53
@@ -771,7 +771,7 @@ Partial Class FormMantenimientoPersonas
         btnLimpiarEstu.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnLimpiarEstu.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnLimpiarEstu.ForeColor = Color.White
-        btnLimpiarEstu.Location = New Point(639, 240)
+        btnLimpiarEstu.Location = New Point(638, 292)
         btnLimpiarEstu.Margin = New Padding(3, 2, 3, 2)
         btnLimpiarEstu.Name = "btnLimpiarEstu"
         btnLimpiarEstu.ShadowDecoration.CustomizableEdges = CustomizableEdges28
@@ -790,7 +790,7 @@ Partial Class FormMantenimientoPersonas
         btnEliminarEstudiante.FillColor = Color.FromArgb(CByte(184), CByte(41), CByte(47))
         btnEliminarEstudiante.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnEliminarEstudiante.ForeColor = Color.White
-        btnEliminarEstudiante.Location = New Point(480, 240)
+        btnEliminarEstudiante.Location = New Point(479, 292)
         btnEliminarEstudiante.Margin = New Padding(3, 2, 3, 2)
         btnEliminarEstudiante.Name = "btnEliminarEstudiante"
         btnEliminarEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges30
@@ -809,7 +809,7 @@ Partial Class FormMantenimientoPersonas
         btnModificarEstudiante.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnModificarEstudiante.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnModificarEstudiante.ForeColor = Color.White
-        btnModificarEstudiante.Location = New Point(325, 240)
+        btnModificarEstudiante.Location = New Point(324, 292)
         btnModificarEstudiante.Margin = New Padding(3, 2, 3, 2)
         btnModificarEstudiante.Name = "btnModificarEstudiante"
         btnModificarEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges32
@@ -828,7 +828,7 @@ Partial Class FormMantenimientoPersonas
         btnGuardarEstudiante.FillColor = Color.FromArgb(CByte(11), CByte(56), CByte(126))
         btnGuardarEstudiante.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnGuardarEstudiante.ForeColor = Color.White
-        btnGuardarEstudiante.Location = New Point(171, 240)
+        btnGuardarEstudiante.Location = New Point(170, 292)
         btnGuardarEstudiante.Margin = New Padding(3, 2, 3, 2)
         btnGuardarEstudiante.Name = "btnGuardarEstudiante"
         btnGuardarEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges34
@@ -847,7 +847,7 @@ Partial Class FormMantenimientoPersonas
         btnNuevoEstudiante.FillColor = Color.FromArgb(CByte(11), CByte(56), CByte(126))
         btnNuevoEstudiante.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnNuevoEstudiante.ForeColor = Color.White
-        btnNuevoEstudiante.Location = New Point(22, 240)
+        btnNuevoEstudiante.Location = New Point(21, 292)
         btnNuevoEstudiante.Margin = New Padding(3, 2, 3, 2)
         btnNuevoEstudiante.Name = "btnNuevoEstudiante"
         btnNuevoEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges36
@@ -867,7 +867,7 @@ Partial Class FormMantenimientoPersonas
         cmbEstadoEstudiante.Font = New Font("Segoe UI", 10F)
         cmbEstadoEstudiante.ForeColor = Color.FromArgb(CByte(68), CByte(88), CByte(112))
         cmbEstadoEstudiante.ItemHeight = 30
-        cmbEstadoEstudiante.Location = New Point(514, 150)
+        cmbEstadoEstudiante.Location = New Point(514, 230)
         cmbEstadoEstudiante.Margin = New Padding(3, 2, 3, 2)
         cmbEstadoEstudiante.Name = "cmbEstadoEstudiante"
         cmbEstadoEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges38
@@ -905,12 +905,12 @@ Partial Class FormMantenimientoPersonas
         txtCorreoEstudiante.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtCorreoEstudiante.Font = New Font("Segoe UI", 9F)
         txtCorreoEstudiante.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtCorreoEstudiante.Location = New Point(514, 115)
+        txtCorreoEstudiante.Location = New Point(514, 170)
         txtCorreoEstudiante.Name = "txtCorreoEstudiante"
         txtCorreoEstudiante.PlaceholderText = ""
         txtCorreoEstudiante.SelectedText = ""
         txtCorreoEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges42
-        txtCorreoEstudiante.Size = New Size(229, 27)
+        txtCorreoEstudiante.Size = New Size(230, 36)
         txtCorreoEstudiante.TabIndex = 15
         ' 
         ' txtTelefonoEstudiante
@@ -925,18 +925,18 @@ Partial Class FormMantenimientoPersonas
         txtTelefonoEstudiante.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtTelefonoEstudiante.Font = New Font("Segoe UI", 9F)
         txtTelefonoEstudiante.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtTelefonoEstudiante.Location = New Point(514, 80)
+        txtTelefonoEstudiante.Location = New Point(514, 103)
         txtTelefonoEstudiante.Name = "txtTelefonoEstudiante"
         txtTelefonoEstudiante.PlaceholderText = ""
         txtTelefonoEstudiante.SelectedText = ""
         txtTelefonoEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges44
-        txtTelefonoEstudiante.Size = New Size(229, 27)
+        txtTelefonoEstudiante.Size = New Size(230, 36)
         txtTelefonoEstudiante.TabIndex = 14
         ' 
         ' Label13
         ' 
         Label13.AutoSize = True
-        Label13.Location = New Point(404, 123)
+        Label13.Location = New Point(404, 187)
         Label13.Name = "Label13"
         Label13.Size = New Size(51, 19)
         Label13.TabIndex = 13
@@ -945,7 +945,7 @@ Partial Class FormMantenimientoPersonas
         ' Label12
         ' 
         Label12.AutoSize = True
-        Label12.Location = New Point(404, 166)
+        Label12.Location = New Point(408, 247)
         Label12.Name = "Label12"
         Label12.Size = New Size(50, 19)
         Label12.TabIndex = 12
@@ -954,7 +954,7 @@ Partial Class FormMantenimientoPersonas
         ' Label11
         ' 
         Label11.AutoSize = True
-        Label11.Location = New Point(404, 88)
+        Label11.Location = New Point(404, 111)
         Label11.Name = "Label11"
         Label11.Size = New Size(60, 19)
         Label11.TabIndex = 11
@@ -980,7 +980,7 @@ Partial Class FormMantenimientoPersonas
         btnBuscar.FillColor = Color.Transparent
         btnBuscar.Font = New Font("Segoe UI", 9F)
         btnBuscar.ForeColor = Color.White
-        btnBuscar.Location = New Point(308, 40)
+        btnBuscar.Location = New Point(300, 49)
         btnBuscar.Margin = New Padding(3, 2, 3, 2)
         btnBuscar.Name = "btnBuscar"
         btnBuscar.ShadowDecoration.CustomizableEdges = CustomizableEdges45
@@ -1000,12 +1000,12 @@ Partial Class FormMantenimientoPersonas
         txtNombresEstudiante.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtNombresEstudiante.Font = New Font("Segoe UI", 9F)
         txtNombresEstudiante.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtNombresEstudiante.Location = New Point(102, 163)
+        txtNombresEstudiante.Location = New Point(102, 230)
         txtNombresEstudiante.Name = "txtNombresEstudiante"
         txtNombresEstudiante.PlaceholderText = ""
         txtNombresEstudiante.SelectedText = ""
         txtNombresEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges47
-        txtNombresEstudiante.Size = New Size(227, 27)
+        txtNombresEstudiante.Size = New Size(230, 36)
         txtNombresEstudiante.TabIndex = 8
         ' 
         ' txtApellidosEstudiante
@@ -1020,12 +1020,12 @@ Partial Class FormMantenimientoPersonas
         txtApellidosEstudiante.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtApellidosEstudiante.Font = New Font("Segoe UI", 9F)
         txtApellidosEstudiante.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtApellidosEstudiante.Location = New Point(102, 115)
+        txtApellidosEstudiante.Location = New Point(102, 170)
         txtApellidosEstudiante.Name = "txtApellidosEstudiante"
         txtApellidosEstudiante.PlaceholderText = ""
         txtApellidosEstudiante.SelectedText = ""
         txtApellidosEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges49
-        txtApellidosEstudiante.Size = New Size(227, 27)
+        txtApellidosEstudiante.Size = New Size(230, 36)
         txtApellidosEstudiante.TabIndex = 7
         ' 
         ' txtDniEstudiante
@@ -1040,12 +1040,12 @@ Partial Class FormMantenimientoPersonas
         txtDniEstudiante.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtDniEstudiante.Font = New Font("Segoe UI", 9F)
         txtDniEstudiante.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtDniEstudiante.Location = New Point(102, 80)
+        txtDniEstudiante.Location = New Point(102, 103)
         txtDniEstudiante.Name = "txtDniEstudiante"
         txtDniEstudiante.PlaceholderText = ""
         txtDniEstudiante.SelectedText = ""
         txtDniEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges51
-        txtDniEstudiante.Size = New Size(227, 27)
+        txtDniEstudiante.Size = New Size(230, 36)
         txtDniEstudiante.TabIndex = 6
         ' 
         ' txtCodigoEstudiante
@@ -1065,13 +1065,13 @@ Partial Class FormMantenimientoPersonas
         txtCodigoEstudiante.PlaceholderText = ""
         txtCodigoEstudiante.SelectedText = ""
         txtCodigoEstudiante.ShadowDecoration.CustomizableEdges = CustomizableEdges53
-        txtCodigoEstudiante.Size = New Size(192, 27)
+        txtCodigoEstudiante.Size = New Size(176, 36)
         txtCodigoEstudiante.TabIndex = 5
         ' 
         ' Label9
         ' 
         Label9.AutoSize = True
-        Label9.Location = New Point(22, 166)
+        Label9.Location = New Point(21, 247)
         Label9.Name = "Label9"
         Label9.Size = New Size(65, 19)
         Label9.TabIndex = 4
@@ -1080,7 +1080,7 @@ Partial Class FormMantenimientoPersonas
         ' Label8
         ' 
         Label8.AutoSize = True
-        Label8.Location = New Point(18, 123)
+        Label8.Location = New Point(18, 187)
         Label8.Name = "Label8"
         Label8.Size = New Size(64, 19)
         Label8.TabIndex = 3
@@ -1089,7 +1089,7 @@ Partial Class FormMantenimientoPersonas
         ' Label7
         ' 
         Label7.AutoSize = True
-        Label7.Location = New Point(18, 88)
+        Label7.Location = New Point(18, 111)
         Label7.Name = "Label7"
         Label7.Size = New Size(33, 19)
         Label7.TabIndex = 2
@@ -1138,7 +1138,7 @@ Partial Class FormMantenimientoPersonas
         TabPage3.Margin = New Padding(3, 2, 3, 2)
         TabPage3.Name = "TabPage3"
         TabPage3.Padding = New Padding(3, 2, 3, 2)
-        TabPage3.Size = New Size(766, 588)
+        TabPage3.Size = New Size(766, 683)
         TabPage3.TabIndex = 2
         TabPage3.Text = "                  👥 Docentes                  "
         TabPage3.UseVisualStyleBackColor = True
@@ -1155,7 +1155,7 @@ Partial Class FormMantenimientoPersonas
         cmbGradoAcademico.Font = New Font("Segoe UI", 10F)
         cmbGradoAcademico.ForeColor = Color.FromArgb(CByte(68), CByte(88), CByte(112))
         cmbGradoAcademico.ItemHeight = 30
-        cmbGradoAcademico.Location = New Point(521, 73)
+        cmbGradoAcademico.Location = New Point(508, 141)
         cmbGradoAcademico.Margin = New Padding(3, 2, 3, 2)
         cmbGradoAcademico.Name = "cmbGradoAcademico"
         cmbGradoAcademico.ShadowDecoration.CustomizableEdges = CustomizableEdges55
@@ -1174,7 +1174,7 @@ Partial Class FormMantenimientoPersonas
         cmbEspecialidad.Font = New Font("Segoe UI", 10F)
         cmbEspecialidad.ForeColor = Color.FromArgb(CByte(68), CByte(88), CByte(112))
         cmbEspecialidad.ItemHeight = 30
-        cmbEspecialidad.Location = New Point(523, 164)
+        cmbEspecialidad.Location = New Point(511, 240)
         cmbEspecialidad.Margin = New Padding(3, 2, 3, 2)
         cmbEspecialidad.Name = "cmbEspecialidad"
         cmbEspecialidad.ShadowDecoration.CustomizableEdges = CustomizableEdges57
@@ -1184,9 +1184,9 @@ Partial Class FormMantenimientoPersonas
         ' lblDocentes
         ' 
         lblDocentes.AutoSize = True
-        lblDocentes.Location = New Point(583, 341)
+        lblDocentes.Location = New Point(582, 402)
         lblDocentes.Name = "lblDocentes"
-        lblDocentes.Size = New Size(57, 19)
+        lblDocentes.Size = New Size(131, 19)
         lblDocentes.TabIndex = 62
         lblDocentes.Text = "Total de docentes: 0"
         ' 
@@ -1201,7 +1201,7 @@ Partial Class FormMantenimientoPersonas
         Guna2CircleButton4.FillColor = Color.Transparent
         Guna2CircleButton4.Font = New Font("Segoe UI", 9F)
         Guna2CircleButton4.ForeColor = Color.White
-        Guna2CircleButton4.Location = New Point(475, 333)
+        Guna2CircleButton4.Location = New Point(474, 394)
         Guna2CircleButton4.Margin = New Padding(3, 2, 3, 2)
         Guna2CircleButton4.Name = "Guna2CircleButton4"
         Guna2CircleButton4.ShadowDecoration.CustomizableEdges = CustomizableEdges58
@@ -1221,7 +1221,7 @@ Partial Class FormMantenimientoPersonas
         txtBuscarDocente.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtBuscarDocente.Font = New Font("Segoe UI", 9F)
         txtBuscarDocente.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtBuscarDocente.Location = New Point(8, 333)
+        txtBuscarDocente.Location = New Point(7, 394)
         txtBuscarDocente.Name = "txtBuscarDocente"
         txtBuscarDocente.PlaceholderText = "Buscar por código, nombre o DNI..."
         txtBuscarDocente.SelectedText = ""
@@ -1253,13 +1253,13 @@ Partial Class FormMantenimientoPersonas
         DataGridViewCellStyle9.WrapMode = DataGridViewTriState.False
         dgvDocentes.DefaultCellStyle = DataGridViewCellStyle9
         dgvDocentes.GridColor = Color.FromArgb(CByte(231), CByte(229), CByte(255))
-        dgvDocentes.Location = New Point(8, 394)
+        dgvDocentes.Location = New Point(8, 434)
         dgvDocentes.Margin = New Padding(3, 2, 3, 2)
         dgvDocentes.Name = "dgvDocentes"
         dgvDocentes.RowHeadersVisible = False
         dgvDocentes.RowHeadersWidth = 51
         dgvDocentes.RowTemplate.Height = 29
-        dgvDocentes.Size = New Size(746, 180)
+        dgvDocentes.Size = New Size(746, 235)
         dgvDocentes.TabIndex = 59
         dgvDocentes.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White
         dgvDocentes.ThemeStyle.HeaderStyle.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
@@ -1273,7 +1273,7 @@ Partial Class FormMantenimientoPersonas
         Label34.BackColor = Color.FromArgb(CByte(232), CByte(241), CByte(252))
         Label34.Font = New Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label34.ForeColor = Color.Navy
-        Label34.Location = New Point(8, 305)
+        Label34.Location = New Point(7, 366)
         Label34.Name = "Label34"
         Label34.Size = New Size(797, 19)
         Label34.TabIndex = 58
@@ -1302,7 +1302,7 @@ Partial Class FormMantenimientoPersonas
         btnLimpiarDocent.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnLimpiarDocent.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnLimpiarDocent.ForeColor = Color.White
-        btnLimpiarDocent.Location = New Point(634, 242)
+        btnLimpiarDocent.Location = New Point(633, 303)
         btnLimpiarDocent.Margin = New Padding(3, 2, 3, 2)
         btnLimpiarDocent.Name = "btnLimpiarDocent"
         btnLimpiarDocent.ShadowDecoration.CustomizableEdges = CustomizableEdges62
@@ -1321,7 +1321,7 @@ Partial Class FormMantenimientoPersonas
         btnEliminarDocent.FillColor = Color.FromArgb(CByte(184), CByte(41), CByte(47))
         btnEliminarDocent.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnEliminarDocent.ForeColor = Color.White
-        btnEliminarDocent.Location = New Point(476, 242)
+        btnEliminarDocent.Location = New Point(475, 303)
         btnEliminarDocent.Margin = New Padding(3, 2, 3, 2)
         btnEliminarDocent.Name = "btnEliminarDocent"
         btnEliminarDocent.ShadowDecoration.CustomizableEdges = CustomizableEdges64
@@ -1340,7 +1340,7 @@ Partial Class FormMantenimientoPersonas
         btnModificarDocent.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnModificarDocent.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnModificarDocent.ForeColor = Color.White
-        btnModificarDocent.Location = New Point(320, 242)
+        btnModificarDocent.Location = New Point(319, 303)
         btnModificarDocent.Margin = New Padding(3, 2, 3, 2)
         btnModificarDocent.Name = "btnModificarDocent"
         btnModificarDocent.ShadowDecoration.CustomizableEdges = CustomizableEdges66
@@ -1359,7 +1359,7 @@ Partial Class FormMantenimientoPersonas
         btnGuardarDocent.FillColor = Color.FromArgb(CByte(11), CByte(56), CByte(126))
         btnGuardarDocent.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnGuardarDocent.ForeColor = Color.White
-        btnGuardarDocent.Location = New Point(166, 242)
+        btnGuardarDocent.Location = New Point(165, 303)
         btnGuardarDocent.Margin = New Padding(3, 2, 3, 2)
         btnGuardarDocent.Name = "btnGuardarDocent"
         btnGuardarDocent.ShadowDecoration.CustomizableEdges = CustomizableEdges68
@@ -1378,7 +1378,7 @@ Partial Class FormMantenimientoPersonas
         btnNuevoDocent.FillColor = Color.FromArgb(CByte(11), CByte(56), CByte(126))
         btnNuevoDocent.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnNuevoDocent.ForeColor = Color.White
-        btnNuevoDocent.Location = New Point(18, 242)
+        btnNuevoDocent.Location = New Point(17, 303)
         btnNuevoDocent.Margin = New Padding(3, 2, 3, 2)
         btnNuevoDocent.Name = "btnNuevoDocent"
         btnNuevoDocent.ShadowDecoration.CustomizableEdges = CustomizableEdges70
@@ -1398,7 +1398,7 @@ Partial Class FormMantenimientoPersonas
         cmbEstadoDocente.Font = New Font("Segoe UI", 10F)
         cmbEstadoDocente.ForeColor = Color.FromArgb(CByte(68), CByte(88), CByte(112))
         cmbEstadoDocente.ItemHeight = 30
-        cmbEstadoDocente.Location = New Point(523, 117)
+        cmbEstadoDocente.Location = New Point(511, 191)
         cmbEstadoDocente.Margin = New Padding(3, 2, 3, 2)
         cmbEstadoDocente.Name = "cmbEstadoDocente"
         cmbEstadoDocente.ShadowDecoration.CustomizableEdges = CustomizableEdges72
@@ -1417,12 +1417,12 @@ Partial Class FormMantenimientoPersonas
         txtCorreoDocente.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtCorreoDocente.Font = New Font("Segoe UI", 9F)
         txtCorreoDocente.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtCorreoDocente.Location = New Point(98, 191)
+        txtCorreoDocente.Location = New Point(95, 249)
         txtCorreoDocente.Name = "txtCorreoDocente"
         txtCorreoDocente.PlaceholderText = ""
         txtCorreoDocente.SelectedText = ""
         txtCorreoDocente.ShadowDecoration.CustomizableEdges = CustomizableEdges74
-        txtCorreoDocente.Size = New Size(227, 27)
+        txtCorreoDocente.Size = New Size(230, 36)
         txtCorreoDocente.TabIndex = 38
         ' 
         ' txtTelefonoDocente
@@ -1437,18 +1437,18 @@ Partial Class FormMantenimientoPersonas
         txtTelefonoDocente.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtTelefonoDocente.Font = New Font("Segoe UI", 9F)
         txtTelefonoDocente.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtTelefonoDocente.Location = New Point(98, 156)
+        txtTelefonoDocente.Location = New Point(95, 200)
         txtTelefonoDocente.Name = "txtTelefonoDocente"
         txtTelefonoDocente.PlaceholderText = ""
         txtTelefonoDocente.SelectedText = ""
         txtTelefonoDocente.ShadowDecoration.CustomizableEdges = CustomizableEdges76
-        txtTelefonoDocente.Size = New Size(227, 27)
+        txtTelefonoDocente.Size = New Size(230, 36)
         txtTelefonoDocente.TabIndex = 37
         ' 
         ' Label25
         ' 
         Label25.AutoSize = True
-        Label25.Location = New Point(13, 199)
+        Label25.Location = New Point(10, 257)
         Label25.Name = "Label25"
         Label25.Size = New Size(51, 19)
         Label25.TabIndex = 36
@@ -1457,7 +1457,7 @@ Partial Class FormMantenimientoPersonas
         ' Label26
         ' 
         Label26.AutoSize = True
-        Label26.Location = New Point(388, 134)
+        Label26.Location = New Point(360, 208)
         Label26.Name = "Label26"
         Label26.Size = New Size(50, 19)
         Label26.TabIndex = 35
@@ -1466,7 +1466,7 @@ Partial Class FormMantenimientoPersonas
         ' Label27
         ' 
         Label27.AutoSize = True
-        Label27.Location = New Point(13, 164)
+        Label27.Location = New Point(10, 208)
         Label27.Name = "Label27"
         Label27.Size = New Size(60, 19)
         Label27.TabIndex = 34
@@ -1475,7 +1475,7 @@ Partial Class FormMantenimientoPersonas
         ' Label28
         ' 
         Label28.AutoSize = True
-        Label28.Location = New Point(388, 86)
+        Label28.Location = New Point(360, 158)
         Label28.Name = "Label28"
         Label28.Size = New Size(115, 19)
         Label28.TabIndex = 33
@@ -1492,7 +1492,7 @@ Partial Class FormMantenimientoPersonas
         Guna2CircleButton3.FillColor = Color.Transparent
         Guna2CircleButton3.Font = New Font("Segoe UI", 9F)
         Guna2CircleButton3.ForeColor = Color.White
-        Guna2CircleButton3.Location = New Point(304, 42)
+        Guna2CircleButton3.Location = New Point(294, 46)
         Guna2CircleButton3.Margin = New Padding(3, 2, 3, 2)
         Guna2CircleButton3.Name = "Guna2CircleButton3"
         Guna2CircleButton3.ShadowDecoration.CustomizableEdges = CustomizableEdges77
@@ -1512,12 +1512,12 @@ Partial Class FormMantenimientoPersonas
         txtNombresDocente.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtNombresDocente.Font = New Font("Segoe UI", 9F)
         txtNombresDocente.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtNombresDocente.Location = New Point(98, 117)
+        txtNombresDocente.Location = New Point(95, 141)
         txtNombresDocente.Name = "txtNombresDocente"
         txtNombresDocente.PlaceholderText = ""
         txtNombresDocente.SelectedText = ""
         txtNombresDocente.ShadowDecoration.CustomizableEdges = CustomizableEdges79
-        txtNombresDocente.Size = New Size(227, 27)
+        txtNombresDocente.Size = New Size(230, 36)
         txtNombresDocente.TabIndex = 30
         ' 
         ' txtApellidosDocente
@@ -1532,12 +1532,12 @@ Partial Class FormMantenimientoPersonas
         txtApellidosDocente.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtApellidosDocente.Font = New Font("Segoe UI", 9F)
         txtApellidosDocente.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtApellidosDocente.Location = New Point(98, 82)
+        txtApellidosDocente.Location = New Point(95, 84)
         txtApellidosDocente.Name = "txtApellidosDocente"
         txtApellidosDocente.PlaceholderText = ""
         txtApellidosDocente.SelectedText = ""
         txtApellidosDocente.ShadowDecoration.CustomizableEdges = CustomizableEdges81
-        txtApellidosDocente.Size = New Size(227, 27)
+        txtApellidosDocente.Size = New Size(281, 36)
         txtApellidosDocente.TabIndex = 29
         ' 
         ' txtDniDocente
@@ -1552,18 +1552,18 @@ Partial Class FormMantenimientoPersonas
         txtDniDocente.FocusedState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
         txtDniDocente.Font = New Font("Segoe UI", 9F)
         txtDniDocente.HoverState.BorderColor = Color.FromArgb(CByte(94), CByte(148), CByte(255))
-        txtDniDocente.Location = New Point(98, 42)
+        txtDniDocente.Location = New Point(95, 37)
         txtDniDocente.Name = "txtDniDocente"
         txtDniDocente.PlaceholderText = ""
         txtDniDocente.SelectedText = ""
         txtDniDocente.ShadowDecoration.CustomizableEdges = CustomizableEdges83
-        txtDniDocente.Size = New Size(192, 27)
+        txtDniDocente.Size = New Size(178, 36)
         txtDniDocente.TabIndex = 28
         ' 
         ' Label29
         ' 
         Label29.AutoSize = True
-        Label29.Location = New Point(388, 181)
+        Label29.Location = New Point(362, 257)
         Label29.Name = "Label29"
         Label29.Size = New Size(82, 19)
         Label29.TabIndex = 27
@@ -1572,7 +1572,7 @@ Partial Class FormMantenimientoPersonas
         ' Label30
         ' 
         Label30.AutoSize = True
-        Label30.Location = New Point(13, 125)
+        Label30.Location = New Point(3, 158)
         Label30.Name = "Label30"
         Label30.Size = New Size(65, 19)
         Label30.TabIndex = 26
@@ -1581,7 +1581,7 @@ Partial Class FormMantenimientoPersonas
         ' Label31
         ' 
         Label31.AutoSize = True
-        Label31.Location = New Point(13, 90)
+        Label31.Location = New Point(10, 92)
         Label31.Name = "Label31"
         Label31.Size = New Size(64, 19)
         Label31.TabIndex = 25
@@ -1590,7 +1590,7 @@ Partial Class FormMantenimientoPersonas
         ' Label32
         ' 
         Label32.AutoSize = True
-        Label32.Location = New Point(13, 54)
+        Label32.Location = New Point(17, 46)
         Label32.Name = "Label32"
         Label32.Size = New Size(33, 19)
         Label32.TabIndex = 24
@@ -1676,7 +1676,7 @@ Partial Class FormMantenimientoPersonas
         btnCerrarPersonas.FillColor = Color.FromArgb(CByte(82), CByte(95), CByte(115))
         btnCerrarPersonas.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         btnCerrarPersonas.ForeColor = Color.White
-        btnCerrarPersonas.Location = New Point(652, 705)
+        btnCerrarPersonas.Location = New Point(654, 800)
         btnCerrarPersonas.Margin = New Padding(3, 2, 3, 2)
         btnCerrarPersonas.Name = "btnCerrarPersonas"
         btnCerrarPersonas.ShadowDecoration.CustomizableEdges = CustomizableEdges85
@@ -1688,7 +1688,7 @@ Partial Class FormMantenimientoPersonas
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(774, 791)
+        ClientSize = New Size(774, 865)
         Controls.Add(btnCerrarPersonas)
         Controls.Add(pnlEncabezado)
         Controls.Add(TabControl1)

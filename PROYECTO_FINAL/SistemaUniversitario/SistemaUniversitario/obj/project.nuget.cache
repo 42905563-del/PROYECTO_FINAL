@@ -1,13 +1,17 @@
 {
   "version": 2,
-  "dgSpecHash": "322RV8j66R0=",
+  "dgSpecHash": "l8T+/+oTVf8=",
   "success": true,
   "projectFilePath": "C:\\PROYECTO_FINAL\\PROYECTO_FINAL\\SistemaUniversitario\\SistemaUniversitario\\SistemaUniversitario.vbproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Usuario\\.nuget\\packages\\guna.ui2.winforms\\2.0.5.1\\guna.ui2.winforms.2.0.5.1.nupkg.sha512",
-    "C:\\Users\\Usuario\\.nuget\\packages\\realtaiizor\\3.8.2.1\\realtaiizor.3.8.2.1.nupkg.sha512",
-    "C:\\Users\\Usuario\\.nuget\\packages\\system.data.oledb\\10.0.14\\system.data.oledb.10.0.14.nupkg.sha512",
-    "C:\\Users\\Usuario\\.nuget\\packages\\system.management\\10.0.14\\system.management.10.0.14.nupkg.sha512"
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\guna.ui2.winforms\\2.0.5.1\\guna.ui2.winforms.2.0.5.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\realtaiizor\\3.8.2.1\\realtaiizor.3.8.2.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\system.configuration.configurationmanager\\11.0.1\\system.configuration.configurationmanager.11.0.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\system.data.oledb\\11.0.1\\system.data.oledb.11.0.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\system.diagnostics.eventlog\\11.0.1\\system.diagnostics.eventlog.11.0.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\system.diagnostics.performancecounter\\11.0.1\\system.diagnostics.performancecounter.11.0.1.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\system.management\\10.0.14\\system.management.10.0.14.nupkg.sha512",
+    "C:\\Users\\EQUIPO\\.nuget\\packages\\system.security.cryptography.protecteddata\\11.0.1\\system.security.cryptography.protecteddata.11.0.1.nupkg.sha512"
   ],
   "logs": []
 }

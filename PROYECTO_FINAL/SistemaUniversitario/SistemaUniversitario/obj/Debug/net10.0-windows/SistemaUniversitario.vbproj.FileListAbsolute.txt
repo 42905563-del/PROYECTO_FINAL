@@ -73,4 +73,10 @@ C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\obj\D
 C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\obj\Debug\net10.0-windows\SistemaUniversitario.pdb
 C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\obj\Debug\net10.0-windows\SistemaUniversitario.genruntimeconfig.cache
 C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\obj\Debug\net10.0-windows\ref\SistemaUniversitario.dll
-C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\SistemaUniversitario.runtimeconfig.dev.json
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\System.Configuration.ConfigurationManager.dll
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\System.Diagnostics.EventLog.dll
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\System.Diagnostics.PerformanceCounter.dll
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\System.Security.Cryptography.ProtectedData.dll
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\runtimes\win\lib\net10.0\System.Diagnostics.EventLog.Messages.dll
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\runtimes\win\lib\net10.0\System.Diagnostics.EventLog.dll
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\runtimes\win\lib\net10.0\System.Diagnostics.PerformanceCounter.dll
