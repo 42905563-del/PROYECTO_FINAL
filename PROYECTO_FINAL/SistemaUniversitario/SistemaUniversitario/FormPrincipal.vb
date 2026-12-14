@@ -17,6 +17,7 @@ Public Class FormPrincipal
     Private Sub MantenimientoDePersonasToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles MantenimientoDePersonasToolStripMenuItem.Click
         Dim formulario As New FormMantenimientoPersonas()
         formulario.ShowDialog()
+        CargarIndicadores()
 
     End Sub
 
@@ -290,10 +291,10 @@ Public Class FormPrincipal
         Try
 
             lblValorEstudiantes.Text =
-                ObtenerCantidad(
-                    "SELECT COUNT(*) FROM Estudiantes " &
-                    "WHERE Estado = 'Activo'"
-                ).ToString("N0")
+    ObtenerCantidad(
+        "SELECT COUNT(*) FROM Estudiantes " &
+        "WHERE Estado = 'Activo'"
+    ).ToString("N0")
 
             lblValorMatriculas.Text =
                 ObtenerCantidad(
@@ -302,10 +303,18 @@ Public Class FormPrincipal
                 ).ToString("N0")
 
             lblValorPagos.Text =
-                ObtenerCantidad(
-                    "SELECT COUNT(*) FROM Pagos " &
-                    "WHERE Monto < 480"
-                ).ToString("N0")
+    ObtenerCantidad(
+        "SELECT COUNT(*) " &
+        "FROM Matriculas AS M " &
+        "LEFT JOIN " &
+        "(SELECT IdMatricula, SUM(Monto) AS TotalPagado " &
+        "FROM Pagos " &
+        "GROUP BY IdMatricula) AS P " &
+        "ON M.IdMatricula = P.IdMatricula " &
+        "WHERE M.Estado = 'Confirmada' " &
+        "AND (P.TotalPagado Is Null " &
+        "OR P.TotalPagado < M.TotalPagar)"
+    ).ToString("N0")
 
             lblValorCursos.Text =
                 ObtenerCantidad(
@@ -478,6 +487,9 @@ Public Class FormPrincipal
 
             End Using
 
+            'Actualizar los indicadores al regresar
+            CargarIndicadores()
+
         Catch ex As Exception
 
             MessageBox.Show(
@@ -490,6 +502,7 @@ Public Class FormPrincipal
         )
 
         End Try
+
 
     End Sub
 
@@ -572,6 +585,8 @@ Public Class FormPrincipal
                 formulario.ShowDialog()
 
             End Using
+            CargarIndicadores()
+
 
         Catch ex As Exception
 

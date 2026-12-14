@@ -16,6 +16,9 @@
     <Compile Update="FrmAsistencia.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="FrmAsistenciaPersonal.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="FrmConstanciaMatricula.vb">
       <SubType>Form</SubType>
     </Compile>
