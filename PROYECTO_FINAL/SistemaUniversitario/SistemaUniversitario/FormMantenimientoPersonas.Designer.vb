@@ -1,4 +1,4 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class FormMantenimientoPersonas
     Inherits System.Windows.Forms.Form
 
@@ -269,7 +269,7 @@ Partial Class FormMantenimientoPersonas
         lblTotalUsuarios.Name = "lblTotalUsuarios"
         lblTotalUsuarios.Size = New Size(57, 19)
         lblTotalUsuarios.TabIndex = 57
-        lblTotalUsuarios.Text = "Label19"
+        lblTotalUsuarios.Text = "Total de usuarios: 0"
         ' 
         ' btnBuscarUsuario
         ' 
@@ -657,7 +657,7 @@ Partial Class FormMantenimientoPersonas
         lblEstudiantes.Name = "lblEstudiantes"
         lblEstudiantes.Size = New Size(57, 19)
         lblEstudiantes.TabIndex = 57
-        lblEstudiantes.Text = "Label20"
+        lblEstudiantes.Text = "Total de estudiantes: 0"
         ' 
         ' btnBuscarEstudiantes
         ' 
@@ -1188,7 +1188,7 @@ Partial Class FormMantenimientoPersonas
         lblDocentes.Name = "lblDocentes"
         lblDocentes.Size = New Size(57, 19)
         lblDocentes.TabIndex = 62
-        lblDocentes.Text = "Label33"
+        lblDocentes.Text = "Total de docentes: 0"
         ' 
         ' Guna2CircleButton4
         ' 
@@ -1692,10 +1692,13 @@ Partial Class FormMantenimientoPersonas
         Controls.Add(btnCerrarPersonas)
         Controls.Add(pnlEncabezado)
         Controls.Add(TabControl1)
+        FormBorderStyle = FormBorderStyle.FixedDialog
         Margin = New Padding(3, 2, 3, 2)
+        MaximizeBox = False
         Name = "FormMantenimientoPersonas"
         RightToLeft = RightToLeft.No
-        Text = "FormMantenimientoPersonas"
+        StartPosition = FormStartPosition.CenterParent
+        Text = "Mantenimiento de Personas - Sistema Académico"
         TabControl1.ResumeLayout(False)
         TabPage1.ResumeLayout(False)
         TabPage1.PerformLayout()

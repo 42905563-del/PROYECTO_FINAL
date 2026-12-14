@@ -1,4 +1,4 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Form1
     Inherits System.Windows.Forms.Form
 
@@ -68,7 +68,7 @@ Partial Class Form1
         ' Timer1
         ' 
         Timer1.Enabled = True
-        Timer1.Interval = 50
+        Timer1.Interval = 25
         ' 
         ' Panel1
         ' 
@@ -110,7 +110,7 @@ Partial Class Form1
         DoubleBuffered = True
         Name = "Form1"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "Form1"
+        Text = "Sistema de Gestión Académica"
         WindowState = FormWindowState.Maximized
         Panel1.ResumeLayout(False)
         Panel1.PerformLayout()

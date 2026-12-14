@@ -1,4 +1,4 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
 Partial Class FormLogin
     Inherits System.Windows.Forms.Form
 
@@ -38,12 +38,14 @@ Partial Class FormLogin
         Label2 = New Label()
         Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Label1 = New Label()
+        btnSalir = New Guna.UI2.WinForms.Guna2Button()
         Panel1.SuspendLayout()
         SuspendLayout()
         ' 
         ' Panel1
         ' 
         Panel1.BackColor = Color.Transparent
+        Panel1.Controls.Add(btnSalir)
         Panel1.Controls.Add(Guna2HtmlLabel2)
         Panel1.Controls.Add(btnIngresar)
         Panel1.Controls.Add(Guna2TextBox2)
@@ -62,11 +64,26 @@ Partial Class FormLogin
         Guna2HtmlLabel2.BackColor = Color.Transparent
         Guna2HtmlLabel2.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Guna2HtmlLabel2.ForeColor = SystemColors.Highlight
-        Guna2HtmlLabel2.Location = New Point(208, 499)
+        Guna2HtmlLabel2.Location = New Point(208, 558)
         Guna2HtmlLabel2.Name = "Guna2HtmlLabel2"
         Guna2HtmlLabel2.Size = New Size(204, 30)
-        Guna2HtmlLabel2.TabIndex = 11
+        Guna2HtmlLabel2.TabIndex = 12
+        Guna2HtmlLabel2.Cursor = Cursors.Hand
         Guna2HtmlLabel2.Text = "¿Olvidó su contraseña?"
+        ' 
+        ' btnSalir
+        ' 
+        btnSalir.BorderRadius = 15
+        btnSalir.Cursor = Cursors.Hand
+        btnSalir.FillColor = Color.FromArgb(CByte(102), CByte(120), CByte(138))
+        btnSalir.Font = New Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnSalir.ForeColor = Color.White
+        btnSalir.HoverState.FillColor = Color.FromArgb(CByte(84), CByte(100), CByte(116))
+        btnSalir.Location = New Point(304, 427)
+        btnSalir.Name = "btnSalir"
+        btnSalir.Size = New Size(198, 56)
+        btnSalir.TabIndex = 11
+        btnSalir.Text = "Salir"
         ' 
         ' btnIngresar
         ' 
@@ -76,13 +93,14 @@ Partial Class FormLogin
         btnIngresar.DisabledState.CustomBorderColor = Color.DarkGray
         btnIngresar.DisabledState.FillColor = Color.FromArgb(CByte(169), CByte(169), CByte(169))
         btnIngresar.DisabledState.ForeColor = Color.FromArgb(CByte(141), CByte(141), CByte(141))
-        btnIngresar.FillColor = Color.FromArgb(CByte(25), CByte(90), CByte(210))
+        btnIngresar.FillColor = Color.FromArgb(CByte(22), CByte(119), CByte(200))
         btnIngresar.Font = New Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnIngresar.ForeColor = Color.White
+        btnIngresar.HoverState.FillColor = Color.FromArgb(CByte(18), CByte(95), CByte(168))
         btnIngresar.Location = New Point(93, 427)
         btnIngresar.Name = "btnIngresar"
         btnIngresar.ShadowDecoration.CustomizableEdges = CustomizableEdges2
-        btnIngresar.Size = New Size(409, 56)
+        btnIngresar.Size = New Size(198, 56)
         btnIngresar.TabIndex = 10
         btnIngresar.Text = "Ingresar"
         ' 
@@ -192,7 +210,7 @@ Partial Class FormLogin
         Controls.Add(Panel1)
         Name = "FormLogin"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "FormPrincipal"
+        Text = "Iniciar sesión - Sistema de Gestión Académica"
         Panel1.ResumeLayout(False)
         Panel1.PerformLayout()
         ResumeLayout(False)
@@ -207,4 +225,5 @@ Partial Class FormLogin
     Friend WithEvents Guna2TextBox1 As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Guna2HtmlLabel2 As Guna.UI2.WinForms.Guna2HtmlLabel
+    Friend WithEvents btnSalir As Guna.UI2.WinForms.Guna2Button
 End Class
