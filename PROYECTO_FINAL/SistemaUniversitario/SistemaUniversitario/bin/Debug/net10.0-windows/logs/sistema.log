@@ -100,3 +100,18 @@ StackTrace :    at System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& exe
    at SistemaUniversitario.ReporteService.Generar(FiltroReporte filtro) in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\Services\ReporteService.vb:line 79
    at SistemaUniversitario.FrmReportes.GenerarReporte() in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\FrmReportes.vb:line 379
 [2026-12-15 08:56:04] [SesionService] Cierre de sesión: Usuario='admin'.
+--------------------------------------------------------------------------------
+Fecha/Hora : 2026-12-15 09:19:17
+Módulo     : FormLogin.MigracionHash
+Contexto   : admin
+Excepción  : System.Data.OleDb.OleDbException
+Mensaje    : El campo es demasiado pequeño para aceptar la cantidad de datos que intenta agregar. Intente insertar o pegar menos datos.
+StackTrace :    at System.Data.OleDb.OleDbCommand.ExecuteCommandTextErrorHandling(OleDbHResult hr)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandTextForSingleResult(tagDBPARAMS dbParams, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommandText(Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteCommand(CommandBehavior behavior, Object& executeResult)
+   at System.Data.OleDb.OleDbCommand.ExecuteReaderInternal(CommandBehavior behavior, String method)
+   at System.Data.OleDb.OleDbCommand.ExecuteNonQuery()
+   at SistemaUniversitario.FormLogin.IniciarSesion() in C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\FormLogin.vb:line 305
+[2026-12-15 09:19:17] [SesionService] Inicio de sesión: Usuario='admin', Rol='Administrador'.
+[2026-12-15 09:19:23] [SesionService] Cierre de sesión: Usuario='admin'.
