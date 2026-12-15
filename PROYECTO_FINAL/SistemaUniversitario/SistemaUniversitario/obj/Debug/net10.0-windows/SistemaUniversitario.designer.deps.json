@@ -13,7 +13,8 @@
         "runtime": {
           "lib/net10.0-windows7.0/Guna.UI2.dll": {
             "assemblyVersion": "2.0.5.1",
-            "fileVersion": "2.0.5.1"
+            "fileVersion": "2.0.5.1",
+            "localPath": "Guna.UI2.dll"
           }
         }
       },
@@ -21,89 +22,106 @@
         "runtime": {
           "lib/net10.0/QuestPDF.dll": {
             "assemblyVersion": "2026.9.2.0",
-            "fileVersion": "2026.9.2.0"
+            "fileVersion": "2026.9.2.0",
+            "localPath": "QuestPDF.dll"
           }
         },
         "runtimeTargets": {
           "runtimes/linux-arm64/native/libquestpdf_qpdf.so": {
             "rid": "linux-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm64/native/libquestpdf_qpdf.so"
           },
           "runtimes/linux-arm64/native/libquestpdf_skia.so": {
             "rid": "linux-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-arm64/native/libquestpdf_skia.so"
           },
           "runtimes/linux-musl-x64/native/libquestpdf_qpdf.so": {
             "rid": "linux-musl-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-musl-x64/native/libquestpdf_qpdf.so"
           },
           "runtimes/linux-musl-x64/native/libquestpdf_skia.so": {
             "rid": "linux-musl-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-musl-x64/native/libquestpdf_skia.so"
           },
           "runtimes/linux-x64/native/libquestpdf_qpdf.so": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-x64/native/libquestpdf_qpdf.so"
           },
           "runtimes/linux-x64/native/libquestpdf_skia.so": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/linux-x64/native/libquestpdf_skia.so"
           },
           "runtimes/osx-arm64/native/libquestpdf_qpdf.dylib": {
             "rid": "osx-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-arm64/native/libquestpdf_qpdf.dylib"
           },
           "runtimes/osx-arm64/native/libquestpdf_skia.dylib": {
             "rid": "osx-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-arm64/native/libquestpdf_skia.dylib"
           },
           "runtimes/osx-x64/native/libquestpdf_qpdf.dylib": {
             "rid": "osx-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-x64/native/libquestpdf_qpdf.dylib"
           },
           "runtimes/osx-x64/native/libquestpdf_skia.dylib": {
             "rid": "osx-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx-x64/native/libquestpdf_skia.dylib"
           },
           "runtimes/win-arm64/native/questpdf_qpdf.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/questpdf_qpdf.dll"
           },
           "runtimes/win-arm64/native/questpdf_skia.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/questpdf_skia.dll"
           },
           "runtimes/win-x64/native/questpdf_qpdf.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/questpdf_qpdf.dll"
           },
           "runtimes/win-x64/native/questpdf_skia.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/questpdf_skia.dll"
           },
           "runtimes/win-x86/native/questpdf_qpdf.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/questpdf_qpdf.dll"
           },
           "runtimes/win-x86/native/questpdf_skia.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/questpdf_skia.dll"
           }
         }
       },
@@ -111,7 +129,8 @@
         "runtime": {
           "lib/net10.0-windows7.0/ReaLTaiizor.dll": {
             "assemblyVersion": "3.8.2.1",
-            "fileVersion": "3.8.2.1"
+            "fileVersion": "3.8.2.1",
+            "localPath": "ReaLTaiizor.dll"
           }
         }
       },
@@ -123,7 +142,8 @@
         "runtime": {
           "lib/net10.0/System.Configuration.ConfigurationManager.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "System.Configuration.ConfigurationManager.dll"
           }
         }
       },
@@ -135,7 +155,8 @@
         "runtime": {
           "lib/net10.0/System.Data.OleDb.dll": {
             "assemblyVersion": "11.0.0.1",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "System.Data.OleDb.dll"
           }
         },
         "runtimeTargets": {
@@ -143,7 +164,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "11.0.0.1",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "runtimes/win/lib/net10.0/System.Data.OleDb.dll"
           }
         }
       },
@@ -151,7 +173,8 @@
         "runtime": {
           "lib/net10.0/System.Diagnostics.EventLog.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "System.Diagnostics.EventLog.dll"
           }
         },
         "runtimeTargets": {
@@ -159,13 +182,15 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win/lib/net10.0/System.Diagnostics.EventLog.Messages.dll"
           },
           "runtimes/win/lib/net10.0/System.Diagnostics.EventLog.dll": {
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "runtimes/win/lib/net10.0/System.Diagnostics.EventLog.dll"
           }
         }
       },
@@ -176,7 +201,8 @@
         "runtime": {
           "lib/net10.0/System.Diagnostics.PerformanceCounter.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "System.Diagnostics.PerformanceCounter.dll"
           }
         },
         "runtimeTargets": {
@@ -184,7 +210,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "runtimes/win/lib/net10.0/System.Diagnostics.PerformanceCounter.dll"
           }
         }
       },
@@ -192,7 +219,8 @@
         "runtime": {
           "lib/net10.0/System.Management.dll": {
             "assemblyVersion": "10.0.0.14",
-            "fileVersion": "10.0.1426.52326"
+            "fileVersion": "10.0.1426.52326",
+            "localPath": "System.Management.dll"
           }
         },
         "runtimeTargets": {
@@ -200,7 +228,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "10.0.0.14",
-            "fileVersion": "10.0.1426.52326"
+            "fileVersion": "10.0.1426.52326",
+            "localPath": "runtimes/win/lib/net10.0/System.Management.dll"
           }
         }
       },
@@ -208,7 +237,8 @@
         "runtime": {
           "lib/net10.0/System.Security.Cryptography.ProtectedData.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.126.57004"
+            "fileVersion": "11.0.126.57004",
+            "localPath": "System.Security.Cryptography.ProtectedData.dll"
           }
         }
       }

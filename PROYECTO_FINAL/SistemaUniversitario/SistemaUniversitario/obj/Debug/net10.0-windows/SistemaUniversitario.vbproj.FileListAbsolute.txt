@@ -106,3 +106,4 @@ C:\Users\EQUIPO\.gemini\antigravity\brain\abb133be-939e-4722-8f02-65ea057649f3\s
 C:\Users\EQUIPO\.gemini\antigravity\brain\abb133be-939e-4722-8f02-65ea057649f3\scratch\testbin\SistemaUniversitario.runtimeconfig.json
 C:\Users\EQUIPO\.gemini\antigravity\brain\abb133be-939e-4722-8f02-65ea057649f3\scratch\testbin\SistemaUniversitario.dll
 C:\Users\EQUIPO\.gemini\antigravity\brain\abb133be-939e-4722-8f02-65ea057649f3\scratch\testbin\SistemaUniversitario.pdb
+C:\PROYECTO_FINAL\PROYECTO_FINAL\SistemaUniversitario\SistemaUniversitario\bin\Debug\net10.0-windows\SistemaUniversitario.runtimeconfig.dev.json
